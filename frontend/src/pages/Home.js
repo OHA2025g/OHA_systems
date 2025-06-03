@@ -83,7 +83,7 @@ const Home = () => {
             </motion.h1>
             
             <motion.p 
-              className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100"
+              className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
