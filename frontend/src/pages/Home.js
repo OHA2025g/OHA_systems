@@ -197,7 +197,7 @@ const Home = () => {
                 <div className="text-4xl md:text-6xl font-bold text-white mb-2">
                   {stat.number}
                 </div>
-                <div className="text-blue-100 font-medium">{stat.label}</div>
+                <div className="text-indigo-100 font-medium">{stat.label}</div>
               </motion.div>
             ))}
           </div>
