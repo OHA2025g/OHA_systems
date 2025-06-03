@@ -121,15 +121,15 @@ const About = () => {
               </p>
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                  <div className="w-3 h-3 bg-blue-800 rounded-full"></div>
                   <span className="text-gray-700">Accessible AI for all businesses</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                  <div className="w-3 h-3 bg-blue-800 rounded-full"></div>
                   <span className="text-gray-700">Sustainable growth through innovation</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                  <div className="w-3 h-3 bg-blue-800 rounded-full"></div>
                   <span className="text-gray-700">Transformative business outcomes</span>
                 </div>
               </div>
