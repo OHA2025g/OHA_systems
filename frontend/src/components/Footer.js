@@ -40,7 +40,7 @@ const Footer = () => {
                   key={index}
                   whileHover={{ scale: 1.2, y: -2 }}
                   href="#"
-                  className="p-2 rounded-lg bg-blue-600 hover:bg-blue-700 transition-colors"
+                  className="p-2 rounded-lg bg-blue-800 hover:bg-blue-900 transition-colors"
                 >
                   <Icon size={20} />
                 </motion.a>
@@ -82,15 +82,15 @@ const Footer = () => {
             <h3 className="text-xl font-semibold">Contact Us</h3>
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
-                <Mail size={20} className="text-blue-500" />
+                <Mail size={20} className="text-blue-800" />
                 <span className="text-gray-300">contact@ohasystem.com</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Phone size={20} className="text-blue-500" />
+                <Phone size={20} className="text-blue-800" />
                 <span className="text-gray-300">+1 (555) 123-4567</span>
               </div>
               <div className="flex items-center space-x-3">
-                <MapPin size={20} className="text-blue-500" />
+                <MapPin size={20} className="text-blue-800" />
                 <span className="text-gray-300">San Francisco, CA</span>
               </div>
             </div>
@@ -102,7 +102,7 @@ const Footer = () => {
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-4 py-2 rounded-l-lg bg-gray-800 border border-gray-700 focus:outline-none focus:border-blue-500 text-white"
+                  className="flex-1 px-4 py-2 rounded-l-lg bg-gray-800 border border-gray-700 focus:outline-none focus:border-blue-800 text-white"
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}

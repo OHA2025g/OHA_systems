@@ -53,15 +53,15 @@ const Header = () => {
                 to={item.path}
                 className={`relative text-sm font-medium transition-colors duration-200 ${
                   location.pathname === item.path
-                    ? 'text-blue-600'
-                    : 'text-gray-700 hover:text-blue-600'
+                    ? 'text-blue-800'
+                    : 'text-gray-700 hover:text-blue-800'
                 }`}
               >
                 {item.name}
                 {location.pathname === item.path && (
                   <motion.div
                     layoutId="activeTab"
-                    className="absolute -bottom-2 left-0 right-0 h-0.5 bg-blue-600"
+                    className="absolute -bottom-2 left-0 right-0 h-0.5 bg-blue-800"
                   />
                 )}
               </Link>
@@ -103,8 +103,8 @@ const Header = () => {
                     onClick={() => setIsOpen(false)}
                     className={`text-lg font-medium transition-colors duration-200 ${
                       location.pathname === item.path
-                        ? 'text-blue-600'
-                        : 'text-gray-700 hover:text-blue-600'
+                        ? 'text-blue-800'
+                        : 'text-gray-700 hover:text-blue-800'
                     }`}
                   >
                     {item.name}
