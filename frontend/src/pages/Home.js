@@ -77,7 +77,7 @@ const Home = () => {
               transition={{ delay: 0.2, duration: 0.8 }}
             >
               Transform Your Business with
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 to-white">
                 Agentic AI Solutions
               </span>
             </motion.h1>
