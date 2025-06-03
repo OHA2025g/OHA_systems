@@ -142,7 +142,7 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.8 }}
                 className={`relative bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 ${
-                  service.popular ? 'ring-2 ring-blue-500' : ''
+                  service.popular ? 'ring-2 ring-blue-800' : ''
                 }`}
               >
                 {service.popular && (
