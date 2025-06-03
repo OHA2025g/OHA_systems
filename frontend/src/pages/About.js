@@ -77,7 +77,7 @@ const About = () => {
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               About <span className="text-indigo-200">OHA System</span>
             </h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100">
+            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               We are passionate technologists and strategists dedicated to empowering small businesses 
               and startups with the transformative power of AI and strategic consulting.
             </p>
@@ -269,7 +269,7 @@ const About = () => {
             <h2 className="text-4xl md:text-6xl font-bold text-white">
               Join Our Success Story
             </h2>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
               Ready to transform your business with our expertise? Let's start the conversation.
             </p>
             <motion.button

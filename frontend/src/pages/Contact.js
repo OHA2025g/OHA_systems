@@ -99,7 +99,7 @@ const Contact = () => {
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Contact <span className="text-indigo-200">Us</span>
             </h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100">
+            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               Ready to transform your business? Let's start the conversation about how 
               our AI solutions can drive your success.
             </p>

@@ -274,7 +274,7 @@ const Services = () => {
             <h2 className="text-4xl md:text-6xl font-bold text-white">
               Ready to Get Started?
             </h2>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
               Let's discuss how our services can transform your business and drive unprecedented growth.
             </p>
             <motion.button

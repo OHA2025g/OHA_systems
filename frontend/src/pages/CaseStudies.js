@@ -91,7 +91,7 @@ const CaseStudies = () => {
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Case <span className="text-indigo-200">Studies</span>
             </h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100">
+            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               Real success stories showcasing how our AI solutions and strategic consulting 
               have transformed businesses across industries.
             </p>
@@ -279,7 +279,7 @@ const CaseStudies = () => {
             <h2 className="text-4xl md:text-6xl font-bold text-white">
               Ready to Write Your Success Story?
             </h2>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
               Join the ranks of businesses that have achieved extraordinary results with our solutions.
             </p>
             <motion.button

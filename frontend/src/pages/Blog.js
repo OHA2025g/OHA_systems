@@ -101,7 +101,7 @@ const Blog = () => {
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               OHA System <span className="text-indigo-200">Blog</span>
             </h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100">
+            <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               Insights, strategies, and best practices for leveraging AI and technology 
               to transform your business operations and drive growth.
             </p>
@@ -288,7 +288,7 @@ const Blog = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-white">
               Stay Updated with Our Latest Insights
             </h2>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
               Get exclusive content, industry insights, and practical tips delivered directly to your inbox.
             </p>
             
