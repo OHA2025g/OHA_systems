@@ -180,7 +180,7 @@ const Home = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Results That Speak
             </h2>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
               Our track record of success demonstrates the transformative power of our solutions.
             </p>
           </motion.div>
