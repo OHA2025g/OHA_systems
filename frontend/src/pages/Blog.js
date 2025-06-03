@@ -264,7 +264,7 @@ const Blog = () => {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center space-x-1"
+                      className="text-blue-800 hover:text-blue-800 font-semibold text-sm flex items-center space-x-1"
                     >
                       <span>Read More</span>
                       <ArrowRight size={16} />
@@ -302,7 +302,7 @@ const Blog = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:shadow-glow transition-all duration-300"
+                  className="bg-white text-blue-800 px-8 py-4 rounded-xl font-bold hover:shadow-glow transition-all duration-300"
                 >
                   Subscribe
                 </motion.button>

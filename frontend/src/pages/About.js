@@ -207,7 +207,7 @@ const About = () => {
                   className="w-32 h-32 rounded-full mx-auto mb-6 object-cover"
                 />
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{member.name}</h3>
-                <p className="text-blue-600 font-semibold mb-4">{member.role}</p>
+                <p className="text-blue-800 font-semibold mb-4">{member.role}</p>
                 <p className="text-gray-600 leading-relaxed">{member.bio}</p>
               </motion.div>
             ))}
@@ -246,7 +246,7 @@ const About = () => {
               >
                 <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
                   <div className="glass-effect p-6 rounded-2xl">
-                    <div className="text-2xl font-bold text-blue-600 mb-2">{milestone.year}</div>
+                    <div className="text-2xl font-bold text-blue-800 mb-2">{milestone.year}</div>
                     <p className="text-gray-700">{milestone.event}</p>
                   </div>
                 </div>
@@ -275,7 +275,7 @@ const About = () => {
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(255, 255, 255, 0.3)' }}
               whileTap={{ scale: 0.95 }}
-              className="bg-white text-blue-600 px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
+              className="bg-white text-blue-800 px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
             >
               <span>Get Free Basic Consultation</span>
               <ArrowRight size={24} />

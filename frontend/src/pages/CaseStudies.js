@@ -125,7 +125,7 @@ const CaseStudies = () => {
                 className="text-center p-4 glass-effect rounded-xl"
               >
                 <div className="text-sm font-semibold text-gray-700 mb-2">{stat.industry}</div>
-                <div className="text-2xl font-bold text-blue-600 mb-1">{stat.projects}</div>
+                <div className="text-2xl font-bold text-blue-800 mb-1">{stat.projects}</div>
                 <div className="text-xs text-gray-500">Projects</div>
                 <div className="text-lg font-bold text-green-600 mt-2">{stat.avgROI}</div>
                 <div className="text-xs text-gray-500">Avg ROI</div>
@@ -285,7 +285,7 @@ const CaseStudies = () => {
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(255, 255, 255, 0.3)' }}
               whileTap={{ scale: 0.95 }}
-              className="bg-white text-blue-600 px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
+              className="bg-white text-blue-800 px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
             >
               <span>Get Free Basic Consultation</span>
               <ArrowRight size={24} />
