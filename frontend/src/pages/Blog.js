@@ -99,7 +99,7 @@ const Blog = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              OHA System <span className="text-blue-200">Blog</span>
+              OHA System <span className="text-indigo-200">Blog</span>
             </h1>
             <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-blue-100">
               Insights, strategies, and best practices for leveraging AI and technology 
@@ -309,7 +309,7 @@ const Blog = () => {
               </div>
             </div>
             
-            <p className="text-blue-200 text-sm">
+            <p className="text-indigo-200 text-sm">
               No spam, unsubscribe at any time. We respect your privacy.
             </p>
           </motion.div>
