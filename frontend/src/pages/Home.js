@@ -126,7 +126,7 @@ const Home = () => {
         <motion.div
           animate={{ y: [20, -20, 20] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-32 right-16 w-32 h-32 bg-blue-400/20 rounded-full backdrop-blur-lg"
+          className="absolute bottom-32 right-16 w-32 h-32 bg-indigo-400/20 rounded-full backdrop-blur-lg"
         />
       </section>
 
