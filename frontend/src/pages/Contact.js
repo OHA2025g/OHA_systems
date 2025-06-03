@@ -318,7 +318,7 @@ const Contact = () => {
                     }
                   ].map((item, index) => (
                     <div key={index} className="flex space-x-4">
-                      <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <div className="w-6 h-6 bg-blue-800 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                         <CheckCircle size={16} className="text-white" />
                       </div>
                       <div>
@@ -336,19 +336,19 @@ const Contact = () => {
                 </h4>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                    <div className="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
                       1
                     </div>
                     <span className="text-gray-700">We review your information and goals</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                    <div className="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
                       2
                     </div>
                     <span className="text-gray-700">Schedule a free consultation call</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                    <div className="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
                       3
                     </div>
                     <span className="text-gray-700">Develop a customized strategy proposal</span>

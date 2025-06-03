@@ -136,7 +136,7 @@ const Blog = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <span className="bg-blue-800 text-white px-3 py-1 rounded-full text-sm font-semibold">
                     Featured
                   </span>
                 </div>
