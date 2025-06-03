@@ -109,7 +109,7 @@ const Home = () => {
               
               <Link 
                 to="/services"
-                className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300"
+                className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-blue-800 transition-all duration-300"
               >
                 Explore Our Services
               </Link>
