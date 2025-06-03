@@ -162,7 +162,7 @@ const CaseStudies = () => {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                   <div className="p-8 lg:p-12">
-                    <div className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
+                    <div className="inline-block px-4 py-2 bg-indigo-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
                       {study.industry}
                     </div>
                     
