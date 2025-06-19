@@ -147,11 +147,10 @@ const Home = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our Core <span className="text-gradient">Services</span>
+              {pageContent.featuresTitle || 'Our Core'} <span className="text-gradient">Services</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We deliver comprehensive solutions that combine cutting-edge technology 
-              with strategic business insights to drive measurable results.
+              {pageContent.featuresSubtitle || 'We deliver comprehensive solutions that combine cutting-edge technology with strategic business insights to drive measurable results.'}
             </p>
           </motion.div>
 
