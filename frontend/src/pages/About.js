@@ -205,28 +205,29 @@ const About = () => {
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-blue-200"></div>
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-blue-200"></div>
             
-            {milestones.map((milestone, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.8 }}
-                className={`relative flex items-center mb-12 ${
-                  index % 2 === 0 ? 'justify-start' : 'justify-end'
-                }`}
-              >
-                <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                  <div className="glass-effect p-6 rounded-2xl">
-                    <div className="text-2xl font-bold text-blue-800 mb-2">{milestone.year}</div>
-                    <p className="text-gray-700">{milestone.event}</p>
+            <div className="space-y-12">
+              {milestones.map((milestone, index) => (
+                <motion.div
+                  key={milestone.id || index}
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.2, duration: 0.8 }}
+                  className="relative flex items-start space-x-8"
+                >
+                  <div className="flex-shrink-0 w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm relative z-10">
+                    {milestone.year}
                   </div>
-                </div>
-                
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-800 rounded-full border-4 border-white shadow-lg"></div>
-              </motion.div>
-            ))}
+                  
+                  <div className="flex-1 bg-white p-6 rounded-2xl shadow-premium">
+                    <div className="absolute top-8 left-0 w-0 h-0 border-t-8 border-b-8 border-r-8 border-transparent border-r-white transform -translate-x-2"></div>
+                    <p className="text-gray-700 leading-relaxed">{milestone.event}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
           </div>
         </div>
       </section>
