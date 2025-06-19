@@ -292,10 +292,10 @@ const Blog = () => {
             className="space-y-8"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white">
-              Stay Updated with Our Latest Insights
+              {pageContent.newsletterTitle || 'Stay Updated with Our Latest Insights'}
             </h2>
             <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
-              Get exclusive content, industry insights, and practical tips delivered directly to your inbox.
+              {pageContent.newsletterSubtitle || 'Get exclusive content, industry insights, and practical tips delivered directly to your inbox.'}
             </p>
             
             <div className="max-w-md mx-auto">
@@ -310,13 +310,13 @@ const Blog = () => {
                   whileTap={{ scale: 0.95 }}
                   className="bg-white text-blue-800 px-8 py-4 rounded-xl font-bold hover:shadow-glow transition-all duration-300"
                 >
-                  Subscribe
+                  {pageContent.newsletterButtonText || 'Subscribe'}
                 </motion.button>
               </div>
             </div>
             
             <p className="text-indigo-200 text-sm">
-              No spam, unsubscribe at any time. We respect your privacy.
+              {pageContent.newsletterDisclaimer || 'No spam, unsubscribe at any time. We respect your privacy.'}
             </p>
           </motion.div>
         </div>
