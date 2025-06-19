@@ -106,7 +106,7 @@ const CaseStudies = () => {
           <div className="space-y-16">
             {caseStudies.map((study, index) => (
               <motion.div
-                key={index}
+                key={study.id || index}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.8 }}
@@ -114,7 +114,7 @@ const CaseStudies = () => {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                   <div className="p-8 lg:p-12">
-                    <div className="inline-block px-4 py-2 bg-indigo-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
+                    <div className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
                       {study.industry}
                     </div>
                     
@@ -122,44 +122,56 @@ const CaseStudies = () => {
                     
                     <div className="space-y-6">
                       <div>
-                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Challenge</h4>
-                        <p className="text-gray-600">{study.challenge}</p>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-3">Challenge</h4>
+                        <p className="text-gray-600 leading-relaxed">{study.challenge}</p>
                       </div>
                       
-                      <div>
-                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Solution</h4>
-                        <p className="text-gray-600">{study.solution}</p>
-                      </div>
+                      {study.solution && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-gray-900 mb-3">Solution</h4>
+                          <p className="text-gray-600 leading-relaxed">{study.solution}</p>
+                        </div>
+                      )}
                       
-                      <div className="grid grid-cols-2 gap-4">
-                        {study.results.map((result, idx) => (
-                          <div key={idx} className="text-center p-4 gradient-background rounded-xl text-white">
-                            <div className="text-2xl font-bold mb-1">{result.metric}</div>
-                            <div className="text-sm opacity-90">{result.description}</div>
-                          </div>
-                        ))}
-                      </div>
-                      
-                      <div className="bg-gray-50 p-6 rounded-xl">
-                        <p className="text-gray-700 italic mb-4">"{study.testimonial.text}"</p>
-                        <div className="flex items-center space-x-3">
-                          <div>
-                            <div className="font-semibold text-gray-900">{study.testimonial.author}</div>
-                            <div className="text-gray-500 text-sm">{study.testimonial.role}</div>
+                      {study.results && study.results.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-gray-900 mb-4">Results</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            {study.results.map((result, idx) => (
+                              <div key={idx} className="bg-blue-50 p-4 rounded-xl text-center">
+                                <div className="text-2xl font-bold text-blue-600 mb-1">{result.metric}</div>
+                                <div className="text-sm text-gray-600">{result.description}</div>
+                              </div>
+                            ))}
                           </div>
                         </div>
-                      </div>
+                      )}
+                      
+                      {study.testimonial && study.testimonial.text && (
+                        <div className="bg-gray-50 p-6 rounded-2xl">
+                          <blockquote className="text-gray-700 italic mb-4">
+                            "{study.testimonial.text}"
+                          </blockquote>
+                          <div className="flex items-center space-x-4">
+                            <div>
+                              <div className="font-semibold text-gray-900">{study.testimonial.author}</div>
+                              <div className="text-gray-600 text-sm">{study.testimonial.role}</div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                   
-                  <div className="relative">
-                    <img
-                      src={study.image}
-                      alt={study.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent"></div>
-                  </div>
+                  {study.image && (
+                    <div className="bg-gray-100">
+                      <img
+                        src={study.image}
+                        alt={study.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
