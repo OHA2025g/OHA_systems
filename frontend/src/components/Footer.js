@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { getContactInfo } from '../utils/contentManager';
 
 const Footer = () => {
+  const [contactData, setContactData] = useState({});
+
+  useEffect(() => {
+    const contact = getContactInfo();
+    setContactData(contact);
+  }, []);
+
   const quickLinks = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
@@ -35,11 +43,17 @@ const Footer = () => {
               Transforming small businesses and startups with cutting-edge Agentic AI solutions and strategic consulting.
             </p>
             <div className="flex space-x-4">
-              {[Linkedin, Twitter, Facebook].map((Icon, index) => (
+              {[
+                { Icon: Linkedin, href: contactData.socialMedia?.linkedin || '#' },
+                { Icon: Twitter, href: contactData.socialMedia?.twitter || '#' },
+                { Icon: Facebook, href: contactData.socialMedia?.facebook || '#' }
+              ].map(({ Icon, href }, index) => (
                 <motion.a
                   key={index}
                   whileHover={{ scale: 1.2, y: -2 }}
-                  href="#"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 rounded-lg bg-blue-800 hover:bg-blue-900 transition-colors"
                 >
                   <Icon size={20} />
@@ -83,15 +97,15 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
                 <Mail size={20} className="text-blue-800" />
-                <span className="text-gray-300">contact@ohasystem.com</span>
+                <span className="text-gray-300">{contactData.email || 'contact@ohasystem.com'}</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={20} className="text-blue-800" />
-                <span className="text-gray-300">+1 (555) 123-4567</span>
+                <span className="text-gray-300">{contactData.phone || '+1 (555) 123-4567'}</span>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin size={20} className="text-blue-800" />
-                <span className="text-gray-300">San Francisco, CA</span>
+                <span className="text-gray-300">{contactData.address || 'San Francisco, CA'}</span>
               </div>
             </div>
             
