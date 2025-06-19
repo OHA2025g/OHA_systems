@@ -125,22 +125,25 @@ const About = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.8 }}
-                whileHover={{ y: -10 }}
-                className="bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 text-center"
-              >
-                <div className="gradient-background w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-6">
-                  <value.icon size={32} className="text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{value.description}</p>
-              </motion.div>
-            ))}
+            {values.map((value, index) => {
+              const IconComponent = getIconComponent(value.icon);
+              return (
+                <motion.div
+                  key={value.id || index}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2, duration: 0.8 }}
+                  whileHover={{ y: -10 }}
+                  className="bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 text-center"
+                >
+                  <div className="gradient-background w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-6">
+                    <IconComponent size={32} className="text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
