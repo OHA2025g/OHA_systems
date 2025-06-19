@@ -264,18 +264,17 @@ const Home = () => {
             className="space-y-8"
           >
             <h2 className="text-4xl md:text-6xl font-bold text-white">
-              Ready to Transform Your Business?
+              {pageContent.ctaTitle || 'Ready to Transform Your Business?'}
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Join the ranks of successful businesses that have revolutionized their operations 
-              with our AI-powered solutions and strategic consulting.
+              {pageContent.ctaSubtitle || 'Join the ranks of successful businesses that have revolutionized their operations with our AI-powered solutions and strategic consulting.'}
             </p>
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0, 102, 255, 0.4)' }}
               whileTap={{ scale: 0.95 }}
               className="gradient-background text-white px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
             >
-              <span>{pageContent.ctaText || 'Start Your Free Consultation'}</span>
+              <span>{pageContent.ctaButtonText || 'Start Your Free Consultation'}</span>
               <ArrowRight size={24} />
             </motion.button>
           </motion.div>
