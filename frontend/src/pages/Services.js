@@ -279,17 +279,17 @@ const Services = () => {
             className="space-y-8"
           >
             <h2 className="text-4xl md:text-6xl font-bold text-white">
-              Ready to Get Started?
+              {pageContent.ctaTitle || 'Ready to Get Started?'}
             </h2>
             <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
-              Let's discuss how our services can transform your business and drive unprecedented growth.
+              {pageContent.ctaSubtitle || 'Let\'s discuss how our services can transform your business and drive unprecedented growth.'}
             </p>
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(255, 255, 255, 0.3)' }}
               whileTap={{ scale: 0.95 }}
               className="bg-white text-blue-800 px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
             >
-              <span>Get Free Basic Consultation</span>
+              <span>{pageContent.ctaButtonText || 'Get Free Basic Consultation'}</span>
               <ArrowRight size={24} />
             </motion.button>
           </motion.div>
