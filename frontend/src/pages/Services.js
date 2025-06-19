@@ -1,59 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Shield, Target, ArrowRight, Check, Zap, Users, TrendingUp } from 'lucide-react';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent, getServices } from '../utils/contentManager';
 
 const Services = () => {
   const [pageContent, setPageContent] = useState({});
+  const [services, setServices] = useState([]);
 
   useEffect(() => {
     const content = getPageContent('services');
     setPageContent(content);
+    const servicesData = getServices();
+    setServices(servicesData);
   }, []);
-  const services = [
-    {
-      icon: Brain,
-      title: 'Agentic AI Solutions',
-      description: 'Implement autonomous AI agents that revolutionize your business processes.',
-      features: [
-        'Custom AI Agent Development',
-        'Process Automation',
-        'Intelligent Decision Making',
-        'Real-time Analytics',
-        '24/7 AI Support Systems'
-      ],
-      price: 'Starting at $15,000',
-      popular: true
-    },
-    {
-      icon: Shield,
-      title: 'IT Consulting',
-      description: 'Comprehensive technology strategy and infrastructure modernization.',
-      features: [
-        'Technology Assessment',
-        'Infrastructure Planning',
-        'Security Implementation',
-        'Cloud Migration',
-        'System Integration'
-      ],
-      price: 'Starting at $5,000',
-      popular: false
-    },
-    {
-      icon: Target,
-      title: 'Business Strategy',
-      description: 'Data-driven strategic planning for accelerated growth and efficiency.',
-      features: [
-        'Strategic Planning',
-        'Market Analysis',
-        'Performance Optimization',
-        'Growth Strategy',
-        'ROI Maximization'
-      ],
-      price: 'Starting at $8,000',
-      popular: false
-    }
-  ];
+
+  const getIconComponent = (iconName) => {
+    const icons = {
+      Brain,
+      Shield,
+      Target,
+      Zap,
+      Users,
+      TrendingUp
+    };
+    return icons[iconName] || Brain;
+  };
 
   const process = [
     {
