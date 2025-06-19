@@ -8,26 +8,80 @@ import About from './pages/About';
 import CaseStudies from './pages/CaseStudies';
 import Blog from './pages/Blog';
 import Contact from './pages/Contact';
+
+// Admin components
+import AdminLogin from './admin/components/AdminLogin';
+import AdminLayout from './admin/components/AdminLayout';
+import ProtectedRoute from './admin/components/ProtectedRoute';
+import Dashboard from './admin/pages/Dashboard';
+import UserManagement from './admin/pages/UserManagement';
+import PageManagement from './admin/pages/PageManagement';
+import ContactManagement from './admin/pages/ContactManagement';
+import Settings from './admin/pages/Settings';
+
 import './App.css';
 
 function App() {
   return (
     <div className="App">
       <Router>
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/case-studies" element={<CaseStudies />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <Routes>
+          {/* Admin Routes */}
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <Dashboard />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/users" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <UserManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/pages" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <PageManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/contact" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <ContactManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/settings" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <Settings />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+
+          {/* Public Routes */}
+          <Route path="/*" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/case-studies" element={<CaseStudies />} />
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/contact" element={<Contact />} />
+                </Routes>
+              </main>
+              <Footer />
+            </div>
+          } />
+        </Routes>
       </Router>
     </div>
   );
