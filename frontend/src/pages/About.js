@@ -117,10 +117,9 @@ const About = () => {
               transition={{ duration: 0.8 }}
               className="glass-effect p-8 rounded-2xl"
             >
-              <h3 className="text-3xl font-bold text-gray-900 mb-6">Our Vision</h3>
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">{pageContent.visionTitle || 'Our Vision'}</h3>
               <p className="text-lg text-gray-600 leading-relaxed mb-6">
-                To be the leading force in business transformation, where AI and human expertise 
-                combine to create unprecedented value and growth opportunities.
+                {pageContent.vision || 'To be the leading force in business transformation, where AI and human expertise combine to create unprecedented value and growth opportunities.'}
               </p>
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
