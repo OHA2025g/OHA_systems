@@ -114,10 +114,10 @@ const CaseStudies = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Industry <span className="text-gradient">Impact</span>
+              {pageContent.impactTitle || 'Industry'} <span className="text-gradient">Impact</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Our proven track record across diverse industries demonstrates the versatility and effectiveness of our solutions.
+              {pageContent.impactSubtitle || 'Our proven track record across diverse industries demonstrates the versatility and effectiveness of our solutions.'}
             </p>
           </motion.div>
 
