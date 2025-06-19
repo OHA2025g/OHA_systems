@@ -8,6 +8,55 @@ export const JOURNEY_STORAGE_KEY = 'oha_journey_data';
 export const CASE_STUDIES_STORAGE_KEY = 'oha_case_studies_data';
 export const BLOG_POSTS_STORAGE_KEY = 'oha_blog_posts_data';
 
+// Default data functions - MUST be defined before they are used
+const getDefaultServices = () => [
+  {
+    id: '1',
+    icon: 'Brain',
+    title: 'Agentic AI Solutions',
+    description: 'Implement autonomous AI agents that revolutionize your business processes.',
+    features: [
+      'Custom AI Agent Development',
+      'Process Automation',
+      'Intelligent Decision Making',
+      'Real-time Analytics',
+      '24/7 AI Support Systems'
+    ],
+    price: 'Starting at $15,000',
+    popular: true
+  },
+  {
+    id: '2',
+    icon: 'Shield',
+    title: 'IT Consulting',
+    description: 'Comprehensive technology strategy and infrastructure modernization.',
+    features: [
+      'Technology Assessment',
+      'Infrastructure Planning',
+      'Security Implementation',
+      'Cloud Migration',
+      'System Integration'
+    ],
+    price: 'Starting at $5,000',
+    popular: false
+  },
+  {
+    id: '3',
+    icon: 'Target',
+    title: 'Business Strategy',
+    description: 'Data-driven strategic planning for accelerated growth and efficiency.',
+    features: [
+      'Strategic Planning',
+      'Market Analysis',
+      'Performance Optimization',
+      'Growth Strategy',
+      'ROI Maximization'
+    ],
+    price: 'Starting at $8,000',
+    popular: false
+  }
+];
+
 const getDefaultValues = () => [
   {
     id: '1',
@@ -199,215 +248,6 @@ export const updateContactInfo = (contactData) => {
     return null;
   }
 };
-
-// Default content fallbacks with comprehensive page content
-const getDefaultPageContent = (page) => {
-  const defaults = {
-    home: {
-      // Hero Section
-      heroTitle: 'Transform Your Business with Agentic AI Solutions',
-      heroSubtitle: 'Empowering small businesses and startups with cutting-edge AI technology, strategic consulting, and innovative solutions that drive unprecedented growth.',
-      ctaText: 'Get Free Basic Consultation',
-      
-      // Features Section
-      featuresTitle: 'Our Core Services',
-      featuresSubtitle: 'We deliver comprehensive solutions that combine cutting-edge technology with strategic business insights to drive measurable results.',
-      
-      // Stats Section
-      statsTitle: 'Results That Speak',
-      statsSubtitle: 'Our track record of success demonstrates the transformative power of our solutions.',
-      
-      // Testimonials Section
-      testimonialsTitle: 'Client Success Stories',
-      testimonialsSubtitle: 'Hear from business leaders who have transformed their operations with our solutions.',
-      
-      // CTA Section
-      ctaTitle: 'Ready to Transform Your Business?',
-      ctaSubtitle: 'Join the ranks of successful businesses that have revolutionized their operations with our AI-powered solutions and strategic consulting.',
-      ctaButtonText: 'Start Your Free Consultation'
-    },
-    
-    services: {
-      title: 'Our Services',
-      subtitle: 'Comprehensive solutions designed to transform your business through innovative technology and strategic consulting.',
-      
-      // Process Section
-      processTitle: 'Our Process',
-      processSubtitle: 'A proven methodology that ensures successful outcomes for every project.',
-      
-      // Additional Services
-      additionalTitle: 'Additional Services',
-      additionalSubtitle: 'Complementary services to maximize your success and ensure comprehensive support.',
-      
-      // CTA Section
-      ctaTitle: 'Ready to Get Started?',
-      ctaSubtitle: 'Let\'s discuss how our services can transform your business and drive unprecedented growth.',
-      ctaButtonText: 'Get Free Basic Consultation'
-    },
-    
-    about: {
-      title: 'About OHA System',
-      subtitle: 'We are passionate technologists and strategists dedicated to empowering small businesses and startups with the transformative power of AI and strategic consulting.',
-      
-      // Mission & Vision
-      missionTitle: 'Our Mission',
-      mission: 'To democratize access to cutting-edge AI technology and strategic consulting, enabling small businesses and startups to compete and thrive in the digital economy.',
-      missionDescription: 'We believe that every business, regardless of size, deserves access to the same transformative technologies that drive success for industry giants. Our mission is to level the playing field through innovative AI solutions and strategic guidance.',
-      
-      visionTitle: 'Our Vision',
-      vision: 'To be the leading force in business transformation, where AI and human expertise combine to create unprecedented value and growth opportunities.',
-      
-      // Values Section
-      valuesTitle: 'Our Values',
-      valuesSubtitle: 'These core values guide every decision we make and every solution we deliver.',
-      
-      // Team Section
-      teamTitle: 'Meet Our Team',
-      teamSubtitle: 'Experienced professionals passionate about leveraging technology to drive business success.',
-      
-      // Journey Section
-      journeyTitle: 'Our Journey',
-      journeySubtitle: 'Key milestones that have shaped our company and the value we deliver to clients.',
-      
-      // CTA Section
-      ctaTitle: 'Join Our Success Story',
-      ctaSubtitle: 'Ready to transform your business with our expertise? Let\'s start the conversation.',
-      ctaButtonText: 'Get Free Basic Consultation'
-    },
-    
-    caseStudies: {
-      title: 'Case Studies',
-      subtitle: 'Real success stories showcasing how our AI solutions and strategic consulting have transformed businesses across industries.',
-      
-      // Impact Section
-      impactTitle: 'Industry Impact',
-      impactSubtitle: 'Our proven track record across diverse industries demonstrates the versatility and effectiveness of our solutions.',
-      
-      // Success Stories
-      storiesTitle: 'Success Stories',
-      storiesSubtitle: 'Discover how we\'ve helped businesses achieve remarkable transformations and measurable results.',
-      
-      // Framework Section
-      frameworkTitle: 'Our Success Framework',
-      frameworkSubtitle: 'The proven methodology behind every successful transformation.',
-      
-      // CTA Section
-      ctaTitle: 'Ready to Write Your Success Story?',
-      ctaSubtitle: 'Join the ranks of businesses that have achieved extraordinary results with our solutions.',
-      ctaButtonText: 'Get Free Basic Consultation'
-    },
-    
-    blog: {
-      title: 'OHA System Blog',
-      subtitle: 'Insights, strategies, and best practices for leveraging AI and technology to transform your business operations and drive growth.',
-      
-      // Featured Section
-      featuredTitle: 'Featured Article',
-      
-      // Newsletter Section
-      newsletterTitle: 'Stay Updated with Our Latest Insights',
-      newsletterSubtitle: 'Get exclusive content, industry insights, and practical tips delivered directly to your inbox.',
-      newsletterButtonText: 'Subscribe',
-      newsletterDisclaimer: 'No spam, unsubscribe at any time. We respect your privacy.'
-    },
-    
-    contact: {
-      title: 'Contact Us',
-      subtitle: 'Ready to transform your business? Let\'s start the conversation about how our AI solutions can drive your success.',
-      
-      // Contact Section
-      contactTitle: 'Get in Touch',
-      contactSubtitle: 'Multiple ways to reach us - choose what works best for you.',
-      
-      // Form Section
-      formTitle: 'Get Your Free Basic Consultation',
-      formSubtitle: 'Fill out the form below and we\'ll get back to you within 24 hours to discuss how we can help transform your business.',
-      
-      // Why Choose Section
-      whyChooseTitle: 'Why Choose OHA System?',
-      
-      // Next Steps Section
-      nextStepsTitle: 'What Happens Next?'
-    }
-  };
-  
-  return defaults[page] || {};
-};
-
-const getDefaultContactInfo = () => {
-  return {
-    email: 'contact@ohasystem.com',
-    phone: '+1 (555) 123-4567',
-    address: 'San Francisco, CA',
-    businessHours: 'Mon-Fri: 9AM-6PM PST',
-    socialMedia: {
-      linkedin: '#',
-      twitter: '#',
-      facebook: '#'
-    }
-  };
-};
-
-// Initialize admin data if not exists (for frontend compatibility)
-export const initializeContentData = () => {
-  // Initialize contact details if not exists
-  if (!localStorage.getItem(CONTACT_STORAGE_KEY)) {
-    const contactData = getDefaultContactInfo();
-    localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(contactData));
-  }
-
-  // Initialize page data if not exists
-  if (!localStorage.getItem(PAGES_STORAGE_KEY)) {
-    const pagesData = {
-      home: getDefaultPageContent('home'),
-      services: getDefaultPageContent('services'),
-      about: getDefaultPageContent('about'),
-      caseStudies: getDefaultPageContent('caseStudies'),
-      blog: getDefaultPageContent('blog'),
-      contact: getDefaultPageContent('contact')
-    };
-    localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pagesData));
-  }
-
-  // Initialize services data if not exists
-  if (!localStorage.getItem(SERVICES_STORAGE_KEY)) {
-    const servicesData = getDefaultServices();
-    localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesData));
-  }
-
-  // Initialize values data if not exists
-  if (!localStorage.getItem(VALUES_STORAGE_KEY)) {
-    const valuesData = getDefaultValues();
-    localStorage.setItem(VALUES_STORAGE_KEY, JSON.stringify(valuesData));
-  }
-
-  // Initialize team data if not exists
-  if (!localStorage.getItem(TEAM_STORAGE_KEY)) {
-    const teamData = getDefaultTeam();
-    localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(teamData));
-  }
-
-  // Initialize journey data if not exists
-  if (!localStorage.getItem(JOURNEY_STORAGE_KEY)) {
-    const journeyData = getDefaultJourney();
-    localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(journeyData));
-  }
-
-  // Initialize case studies data if not exists
-  if (!localStorage.getItem(CASE_STUDIES_STORAGE_KEY)) {
-    const caseStudiesData = getDefaultCaseStudies();
-    localStorage.setItem(CASE_STUDIES_STORAGE_KEY, JSON.stringify(caseStudiesData));
-  }
-
-  // Initialize blog posts data if not exists
-  if (!localStorage.getItem(BLOG_POSTS_STORAGE_KEY)) {
-    const blogPostsData = getDefaultBlogPosts();
-    localStorage.setItem(BLOG_POSTS_STORAGE_KEY, JSON.stringify(blogPostsData));
-  }
-};
-
-// Initialize on import
-initializeContentData();
 
 // CRUD Operations for Services
 export const getServices = () => {
@@ -739,198 +579,160 @@ export const deleteBlogPost = (id) => {
   }
 };
 
-// Default data functions
-const getDefaultServices = () => [
-  {
-    id: '1',
-    icon: 'Brain',
-    title: 'Agentic AI Solutions',
-    description: 'Implement autonomous AI agents that revolutionize your business processes.',
-    features: [
-      'Custom AI Agent Development',
-      'Process Automation',
-      'Intelligent Decision Making',
-      'Real-time Analytics',
-      '24/7 AI Support Systems'
-    ],
-    price: 'Starting at $15,000',
-    popular: true
-  },
-  {
-    id: '2',
-    icon: 'Shield',
-    title: 'IT Consulting',
-    description: 'Comprehensive technology strategy and infrastructure modernization.',
-    features: [
-      'Technology Assessment',
-      'Infrastructure Planning',
-      'Security Implementation',
-      'Cloud Migration',
-      'System Integration'
-    ],
-    price: 'Starting at $5,000',
-    popular: false
-  },
-  {
-    id: '3',
-    icon: 'Target',
-    title: 'Business Strategy',
-    description: 'Data-driven strategic planning for accelerated growth and efficiency.',
-    features: [
-      'Strategic Planning',
-      'Market Analysis',
-      'Performance Optimization',
-      'Growth Strategy',
-      'ROI Maximization'
-    ],
-    price: 'Starting at $8,000',
-    popular: false
+// Initialize admin data if not exists (for frontend compatibility)
+export const initializeContentData = () => {
+  // Initialize contact details if not exists
+  if (!localStorage.getItem(CONTACT_STORAGE_KEY)) {
+    const contactData = getDefaultContactInfo();
+    localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(contactData));
   }
-];
 
-const getDefaultValues = () => [
-  {
-    id: '1',
-    icon: 'Target',
-    title: 'Innovation',
-    description: 'We stay at the forefront of technology to deliver cutting-edge solutions that give our clients a competitive advantage.'
-  },
-  {
-    id: '2',
-    icon: 'Heart',
-    title: 'Client Success',
-    description: 'Your success is our success. We are committed to delivering results that exceed expectations and drive real business value.'
-  },
-  {
-    id: '3',
-    icon: 'Award',
-    title: 'Excellence',
-    description: 'We maintain the highest standards in everything we do, from strategy development to implementation and support.'
-  },
-  {
-    id: '4',
-    icon: 'Users',
-    title: 'Partnership',
-    description: 'We believe in building long-term partnerships with our clients, working together to achieve sustainable growth.'
+  // Initialize page data if not exists
+  if (!localStorage.getItem(PAGES_STORAGE_KEY)) {
+    const pagesData = {
+      home: getDefaultPageContent('home'),
+      services: getDefaultPageContent('services'),
+      about: getDefaultPageContent('about'),
+      caseStudies: getDefaultPageContent('caseStudies'),
+      blog: getDefaultPageContent('blog'),
+      contact: getDefaultPageContent('contact')
+    };
+    localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pagesData));
   }
-];
 
-const getDefaultTeam = () => [
-  {
-    id: '1',
-    name: 'Alex Chen',
-    role: 'CEO & AI Strategist',
-    bio: '15+ years in AI and business strategy. Former Microsoft AI lead with expertise in enterprise AI implementation.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face'
-  },
-  {
-    id: '2',
-    name: 'Sarah Rodriguez',
-    role: 'CTO & Technical Lead',
-    bio: 'Expert in scalable AI systems and cloud infrastructure. Previously at Google, specializing in agentic AI solutions.',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
-  },
-  {
-    id: '3',
-    name: 'Michael Johnson',
-    role: 'Business Strategy Director',
-    bio: 'MBA from Stanford, 12+ years in management consulting. Helped 200+ startups scale from seed to Series A.',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&crop=face'
+  // Initialize services data if not exists
+  if (!localStorage.getItem(SERVICES_STORAGE_KEY)) {
+    const servicesData = getDefaultServices();
+    localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesData));
   }
-];
 
-const getDefaultJourney = () => [
-  {
-    id: '1',
-    year: '2020',
-    event: 'Founded OHA System with a vision to democratize AI for small businesses'
-  },
-  {
-    id: '2',
-    year: '2021',
-    event: 'Launched our first agentic AI solution, helping 20+ businesses automate operations'
-  },
-  {
-    id: '3',
-    year: '2022',
-    event: 'Expanded to serve 100+ clients across various industries'
-  },
-  {
-    id: '4',
-    year: '2023',
-    event: 'Achieved 200% average ROI for clients through strategic AI implementations'
-  },
-  {
-    id: '5',
-    year: '2024',
-    event: 'Recognized as a leading AI consulting firm with 99.9% client satisfaction rate'
+  // Initialize values data if not exists
+  if (!localStorage.getItem(VALUES_STORAGE_KEY)) {
+    const valuesData = getDefaultValues();
+    localStorage.setItem(VALUES_STORAGE_KEY, JSON.stringify(valuesData));
   }
-];
 
-const getDefaultCaseStudies = () => [
-  {
-    id: '1',
-    title: 'TechStart Inc. - AI-Powered Customer Service Revolution',
-    industry: 'SaaS Technology',
-    challenge: 'Manual customer support was overwhelming their small team, leading to delayed responses and customer churn.',
-    solution: 'Implemented an intelligent AI agent system that handles 80% of customer inquiries autonomously while seamlessly escalating complex issues to human agents.',
-    results: [
-      { metric: '300%', description: 'Increase in customer satisfaction' },
-      { metric: '75%', description: 'Reduction in response time' },
-      { metric: '$500K', description: 'Annual cost savings' },
-      { metric: '90%', description: 'First-contact resolution rate' }
-    ],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-    testimonial: {
-      text: "OHA System's AI solution transformed our customer service from a cost center into a competitive advantage. We now handle 5x more customers with the same team size.",
-      author: "Sarah Johnson",
-      role: "CEO, TechStart Inc."
+  // Initialize team data if not exists
+  if (!localStorage.getItem(TEAM_STORAGE_KEY)) {
+    const teamData = getDefaultTeam();
+    localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(teamData));
+  }
+
+  // Initialize journey data if not exists
+  if (!localStorage.getItem(JOURNEY_STORAGE_KEY)) {
+    const journeyData = getDefaultJourney();
+    localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(journeyData));
+  }
+
+  // Initialize case studies data if not exists
+  if (!localStorage.getItem(CASE_STUDIES_STORAGE_KEY)) {
+    const caseStudiesData = getDefaultCaseStudies();
+    localStorage.setItem(CASE_STUDIES_STORAGE_KEY, JSON.stringify(caseStudiesData));
+  }
+
+  // Initialize blog posts data if not exists
+  if (!localStorage.getItem(BLOG_POSTS_STORAGE_KEY)) {
+    const blogPostsData = getDefaultBlogPosts();
+    localStorage.setItem(BLOG_POSTS_STORAGE_KEY, JSON.stringify(blogPostsData));
+  }
+};
+
+// Default page content function
+const getDefaultPageContent = (page) => {
+  const defaultContent = {
+    home: {
+      heroTitle: 'Transform Your Business with AI-Powered Solutions',
+      heroSubtitle: 'We help small businesses and startups leverage cutting-edge Agentic AI technology to automate processes, boost efficiency, and drive unprecedented growth.',
+      ctaText: 'Start Your AI Journey',
+      featuresTitle: 'Why Choose Our AI Solutions?',
+      featuresSubtitle: 'Comprehensive technology solutions designed for the modern business landscape.',
+      statsTitle: 'Proven Results',
+      statsSubtitle: 'Numbers that speak to our commitment to excellence.',
+      testimonialsTitle: 'Client',
+      testimonialsSubtitle: 'Hear from business leaders who have transformed their operations with our solutions.',
+      ctaTitle: 'Ready to Transform Your Business?',
+      ctaSubtitle: 'Join the ranks of successful businesses that have revolutionized their operations with our AI-powered solutions and strategic consulting.',
+      ctaButtonText: 'Start Your Free Consultation'
+    },
+    services: {
+      title: 'Our',
+      subtitle: 'Comprehensive solutions designed to transform your business through innovative technology and strategic consulting.',
+      processTitle: 'Our',
+      processSubtitle: 'A proven methodology that ensures successful outcomes for every project.',
+      additionalTitle: 'Additional',
+      additionalSubtitle: 'Complementary services to maximize your success and ensure comprehensive support.',
+      ctaTitle: 'Ready to Get Started?',
+      ctaSubtitle: 'Let\'s discuss how our services can transform your business and drive unprecedented growth.',
+      ctaButtonText: 'Get Free Basic Consultation'
+    },
+    about: {
+      title: 'About',
+      subtitle: 'We are passionate technologists and strategists dedicated to empowering small businesses and startups with the transformative power of AI and strategic consulting.',
+      missionTitle: 'Our',
+      mission: 'To democratize access to cutting-edge AI technology and strategic consulting, enabling small businesses and startups to compete and thrive in the digital economy.',
+      missionDescription: 'We believe that every business, regardless of size, deserves access to the same transformative technologies that drive success for industry giants. Our mission is to level the playing field through innovative AI solutions and strategic guidance.',
+      visionTitle: 'Our Vision',
+      vision: 'To be the leading force in business transformation, where AI and human expertise combine to create unprecedented value and growth opportunities.',
+      valuesTitle: 'Our',
+      valuesSubtitle: 'These core values guide every decision we make and every solution we deliver.',
+      teamTitle: 'Meet Our',
+      teamSubtitle: 'Experienced professionals passionate about leveraging technology to drive business success.',
+      journeyTitle: 'Our',
+      journeySubtitle: 'Key milestones that have shaped our company and the value we deliver to clients.',
+      ctaTitle: 'Join Our Success Story',
+      ctaSubtitle: 'Ready to transform your business with our expertise? Let\'s start the conversation.',
+      ctaButtonText: 'Get Free Basic Consultation'
+    },
+    caseStudies: {
+      title: 'Case',
+      subtitle: 'Real success stories showcasing how our AI solutions and strategic consulting have transformed businesses across industries.',
+      impactTitle: 'Industry',
+      impactSubtitle: 'Our proven track record across diverse industries demonstrates the versatility and effectiveness of our solutions.',
+      storiesTitle: 'Success',
+      storiesSubtitle: 'Discover how we\'ve helped businesses achieve remarkable transformations and measurable results.',
+      frameworkTitle: 'Our Success',
+      frameworkSubtitle: 'The proven methodology behind every successful transformation.',
+      ctaTitle: 'Ready to Write Your Success Story?',
+      ctaSubtitle: 'Join the ranks of businesses that have achieved extraordinary results with our solutions.',
+      ctaButtonText: 'Get Free Basic Consultation'
+    },
+    blog: {
+      title: 'OHA System',
+      subtitle: 'Insights, strategies, and best practices for leveraging AI and technology to transform your business operations and drive growth.',
+      featuredTitle: 'Featured',
+      newsletterTitle: 'Stay Updated with Our Latest Insights',
+      newsletterSubtitle: 'Get exclusive content, industry insights, and practical tips delivered directly to your inbox.',
+      newsletterButtonText: 'Subscribe',
+      newsletterDisclaimer: 'No spam, unsubscribe at any time. We respect your privacy.'
+    },
+    contact: {
+      title: 'Contact',
+      subtitle: 'Ready to transform your business? Let\'s start the conversation about how our AI solutions can drive your success.',
+      contactTitle: 'Get in',
+      contactSubtitle: 'Multiple ways to reach us - choose what works best for you.',
+      formTitle: 'Get Your Free Basic Consultation',
+      formSubtitle: 'Fill out the form below and we\'ll get back to you within 24 hours to discuss how we can help transform your business.',
+      whyChooseTitle: 'Why Choose OHA System?',
+      nextStepsTitle: 'What Happens Next?'
     }
-  },
-  {
-    id: '2',
-    title: 'GrowthCorp - Strategic Business Transformation',
-    industry: 'E-commerce',
-    challenge: 'Struggling to scale operations efficiently while maintaining quality and customer experience during rapid growth.',
-    solution: 'Developed a comprehensive growth strategy with AI-powered inventory management and predictive analytics for demand forecasting.',
-    results: [
-      { metric: '250%', description: 'Revenue growth in 18 months' },
-      { metric: '40%', description: 'Reduction in inventory costs' },
-      { metric: '95%', description: 'Order fulfillment accuracy' },
-      { metric: '15x', description: 'Increase in operational efficiency' }
-    ],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
-    testimonial: {
-      text: "The strategic roadmap and AI implementations provided by OHA System enabled us to scale from $2M to $10M in revenue while maintaining our quality standards.",
-      author: "Michael Chen",
-      role: "Founder, GrowthCorp"
-    }
-  }
-];
+  };
+  
+  return defaultContent[page] || {};
+};
 
-const getDefaultBlogPosts = () => [
-  {
-    id: '1',
-    title: 'The Future of Agentic AI: Transforming Business Operations in 2024',
-    excerpt: 'Discover how autonomous AI agents are revolutionizing the way businesses operate, make decisions, and serve customers. Learn about the latest trends and practical implementation strategies.',
-    author: 'Alex Chen',
-    date: '2024-01-15',
-    readTime: '8 min read',
-    category: 'AI Strategy',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
-    featured: true,
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...'
-  },
-  {
-    id: '2',
-    title: 'Small Business Digital Transformation: A Step-by-Step Guide',
-    excerpt: 'Learn how small businesses can successfully navigate digital transformation without overwhelming their resources or disrupting operations.',
-    author: 'Sarah Rodriguez',
-    date: '2024-01-12',
-    readTime: '6 min read',
-    category: 'Digital Transformation',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop',
-    featured: false,
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...'
+// Default contact info function
+const getDefaultContactInfo = () => ({
+  email: 'contact@ohasystem.com',
+  phone: '+1 (555) 123-4567',
+  address: 'San Francisco, CA',
+  businessHours: 'Mon-Fri: 9AM-6PM PST',
+  socialMedia: {
+    twitter: 'https://twitter.com/ohasystem',
+    linkedin: 'https://linkedin.com/company/ohasystem',
+    facebook: 'https://facebook.com/ohasystem',
+    instagram: 'https://instagram.com/ohasystem'
   }
-];
+});
+
+// Initialize on import
+initializeContentData();
