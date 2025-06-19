@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, User, ArrowRight, Clock, Tag } from 'lucide-react';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent, getBlogPosts } from '../utils/contentManager';
 
 const Blog = () => {
   const [pageContent, setPageContent] = useState({});
+  const [blogPosts, setBlogPosts] = useState([]);
 
   useEffect(() => {
     const content = getPageContent('blog');
     setPageContent(content);
+    const blogData = getBlogPosts();
+    setBlogPosts(blogData);
   }, []);
   const featuredPost = {
     title: 'The Future of Agentic AI: Transforming Business Operations in 2024',
