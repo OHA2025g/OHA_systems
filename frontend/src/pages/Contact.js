@@ -163,11 +163,10 @@ const Contact = () => {
               className="bg-white p-8 rounded-3xl shadow-premium"
             >
               <h3 className="text-3xl font-bold text-gray-900 mb-6">
-                Get Your Free Basic Consultation
+                {pageContent.formTitle || 'Get Your Free Basic Consultation'}
               </h3>
               <p className="text-gray-600 mb-8">
-                Fill out the form below and we'll get back to you within 24 hours to discuss 
-                how we can help transform your business.
+                {pageContent.formSubtitle || 'Fill out the form below and we\'ll get back to you within 24 hours to discuss how we can help transform your business.'}
               </p>
 
               {isSubmitted ? (
