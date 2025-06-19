@@ -301,7 +301,7 @@ const Contact = () => {
             >
               <div>
                 <h3 className="text-3xl font-bold text-gray-900 mb-6">
-                  Why Choose OHA System?
+                  {pageContent.whyChooseTitle || 'Why Choose OHA System?'}
                 </h3>
                 <div className="space-y-6">
                   {[
