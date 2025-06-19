@@ -4,11 +4,7 @@ import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
 import { getPageContent } from '../utils/contentManager';
 
 const Contact = () => {
-  const [pageContent, setPageContent] = useState({});
 
-  const [contactInfo, setContactInfo] = useState([]);
-
-  useEffect(() => {
     const content = getPageContent('contact');
     setPageContent(content);
     
