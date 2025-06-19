@@ -149,10 +149,10 @@ const About = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our <span className="text-gradient">Values</span>
+              {pageContent.valuesTitle || 'Our'} <span className="text-gradient">Values</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              These core values guide every decision we make and every solution we deliver.
+              {pageContent.valuesSubtitle || 'These core values guide every decision we make and every solution we deliver.'}
             </p>
           </motion.div>
 
