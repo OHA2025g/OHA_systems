@@ -201,10 +201,10 @@ const Services = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our <span className="text-gradient">Process</span>
+              {pageContent.processTitle || 'Our'} <span className="text-gradient">Process</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              A proven methodology that ensures successful outcomes for every project.
+              {pageContent.processSubtitle || 'A proven methodology that ensures successful outcomes for every project.'}
             </p>
           </motion.div>
 
