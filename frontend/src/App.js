@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -21,42 +21,53 @@ import Settings from './admin/pages/Settings';
 
 import './App.css';
 
+// Public Layout Component
+const PublicLayout = ({ children }) => (
+  <div className="flex flex-col min-h-screen">
+    <Header />
+    <main className="flex-grow">
+      {children}
+    </main>
+    <Footer />
+  </div>
+);
+
 function App() {
   return (
     <div className="App">
       <Router>
         <Routes>
-          {/* Admin Routes - These must come first to avoid conflicts */}
-          <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={
+          {/* Admin Routes - Must be exact and come first */}
+          <Route exact path="/admin" element={<AdminLogin />} />
+          <Route exact path="/admin/dashboard" element={
             <ProtectedRoute>
               <AdminLayout>
                 <Dashboard />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route path="/admin/users" element={
+          <Route exact path="/admin/users" element={
             <ProtectedRoute>
               <AdminLayout>
                 <UserManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route path="/admin/pages" element={
+          <Route exact path="/admin/pages" element={
             <ProtectedRoute>
               <AdminLayout>
                 <PageManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route path="/admin/contact" element={
+          <Route exact path="/admin/contact" element={
             <ProtectedRoute>
               <AdminLayout>
                 <ContactManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route path="/admin/settings" element={
+          <Route exact path="/admin/settings" element={
             <ProtectedRoute>
               <AdminLayout>
                 <Settings />
@@ -65,60 +76,39 @@ function App() {
           } />
 
           {/* Public Routes with Layout */}
-          <Route path="/" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <Home />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/" element={
+            <PublicLayout>
+              <Home />
+            </PublicLayout>
           } />
-          <Route path="/services" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <Services />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/services" element={
+            <PublicLayout>
+              <Services />
+            </PublicLayout>
           } />
-          <Route path="/about" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <About />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/about" element={
+            <PublicLayout>
+              <About />
+            </PublicLayout>
           } />
-          <Route path="/case-studies" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <CaseStudies />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/case-studies" element={
+            <PublicLayout>
+              <CaseStudies />
+            </PublicLayout>
           } />
-          <Route path="/blog" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <Blog />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/blog" element={
+            <PublicLayout>
+              <Blog />
+            </PublicLayout>
           } />
-          <Route path="/contact" element={
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">
-                <Contact />
-              </main>
-              <Footer />
-            </div>
+          <Route exact path="/contact" element={
+            <PublicLayout>
+              <Contact />
+            </PublicLayout>
           } />
+
+          {/* Catch-all route for undefined paths */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
     </div>
