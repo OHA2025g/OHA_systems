@@ -113,52 +113,57 @@ const Services = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.8 }}
-                className={`relative bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 ${
-                  service.popular ? 'ring-2 ring-blue-800' : ''
-                }`}
-              >
-                {service.popular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="gradient-background text-white px-4 py-2 rounded-full text-sm font-semibold">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-                
-                <div className="gradient-background w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-                  <service.icon size={32} className="text-white" />
-                </div>
-                
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
-                <p className="text-gray-600 mb-6">{service.description}</p>
-                
-                <div className="space-y-3 mb-8">
-                  {service.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center space-x-3">
-                      <Check size={20} className="text-green-500" />
-                      <span className="text-gray-700">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-                
-                <div className="text-3xl font-bold text-gray-900 mb-6">{service.price}</div>
-                
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-full gradient-background text-white py-3 rounded-xl font-semibold hover:shadow-glow transition-all duration-300 flex items-center justify-center space-x-2"
+            {services.map((service, index) => {
+              const IconComponent = getIconComponent(service.icon);
+              return (
+                <motion.div
+                  key={service.id || index}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2, duration: 0.8 }}
+                  className={`relative bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 ${
+                    service.popular ? 'ring-2 ring-blue-800' : ''
+                  }`}
                 >
-                  <span>Get Started</span>
-                  <ArrowRight size={20} />
-                </motion.button>
-              </motion.div>
-            ))}
+                  {service.popular && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                      <span className="gradient-background text-white px-4 py-2 rounded-full text-sm font-semibold">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+                  
+                  <div className="gradient-background w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <IconComponent size={32} className="text-white" />
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
+                  <p className="text-gray-600 mb-6">{service.description}</p>
+                  
+                  <div className="space-y-3 mb-8">
+                    {(service.features || []).map((feature, idx) => (
+                      <div key={idx} className="flex items-center space-x-3">
+                        <Check size={20} className="text-green-500" />
+                        <span className="text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {service.price && (
+                    <div className="text-3xl font-bold text-gray-900 mb-6">{service.price}</div>
+                  )}
+                  
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full gradient-background text-white py-3 rounded-xl font-semibold hover:shadow-glow transition-all duration-300 flex items-center justify-center space-x-2"
+                  >
+                    <span>Get Started</span>
+                    <ArrowRight size={20} />
+                  </motion.button>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
