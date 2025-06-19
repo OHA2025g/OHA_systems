@@ -264,15 +264,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Complete Home Page Dynamic Content"
-    - "Make Services Page Fully Dynamic"
-    - "Make About Page Fully Dynamic"
-    - "Make Case Studies Page Fully Dynamic"
-    - "Make Blog Page Fully Dynamic"
-    - "Make Contact Page Fully Dynamic"
     - "Admin Panel Page Management System"
-    - "Content Management System"
-  stuck_tasks: []
+    - "Admin Authentication System"
+  stuck_tasks:
+    - "Admin Panel Page Management System"
+    - "Admin Authentication System"
   test_all: true
   test_priority: "high_first"
 
