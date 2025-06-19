@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, User, ArrowRight, Clock, Tag } from 'lucide-react';
+import { getPageContent } from '../utils/contentManager';
 
 const Blog = () => {
+  const [pageContent, setPageContent] = useState({});
+
+  useEffect(() => {
+    const content = getPageContent('blog');
+    setPageContent(content);
+  }, []);
   const featuredPost = {
     title: 'The Future of Agentic AI: Transforming Business Operations in 2024',
     excerpt: 'Discover how autonomous AI agents are revolutionizing the way businesses operate, make decisions, and serve customers. Learn about the latest trends and practical implementation strategies.',
