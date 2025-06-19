@@ -37,42 +37,47 @@ function App() {
     <div className="App">
       <Router>
         <Routes>
-          {/* Admin Routes - Must come first and be exact */}
+          {/* Admin Routes - Must come first and be specific */}
           <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={
-            <ProtectedRoute>
-              <AdminLayout>
-                <Dashboard />
-              </AdminLayout>
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/users" element={
-            <ProtectedRoute>
-              <AdminLayout>
-                <UserManagement />
-              </AdminLayout>
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/pages" element={
-            <ProtectedRoute>
-              <AdminLayout>
-                <PageManagement />
-              </AdminLayout>
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/contact" element={
-            <ProtectedRoute>
-              <AdminLayout>
-                <ContactManagement />
-              </AdminLayout>
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/settings" element={
-            <ProtectedRoute>
-              <AdminLayout>
-                <Settings />
-              </AdminLayout>
-            </ProtectedRoute>
+          <Route path="/admin/*" element={
+            <Routes>
+              <Route path="dashboard" element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <Dashboard />
+                  </AdminLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="users" element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <UserManagement />
+                  </AdminLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="pages" element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <PageManagement />
+                  </AdminLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="contact" element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <ContactManagement />
+                  </AdminLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="settings" element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <Settings />
+                  </AdminLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+            </Routes>
           } />
 
           {/* Public Routes with Layout */}
@@ -107,7 +112,7 @@ function App() {
             </PublicLayout>
           } />
 
-          {/* Catch-all route for undefined paths */}
+          {/* Catch-all route for undefined paths - goes to homepage */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
