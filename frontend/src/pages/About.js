@@ -1,66 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Award, Target, Heart, ArrowRight } from 'lucide-react';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent, getValues, getTeamMembers, getJourneyMilestones } from '../utils/contentManager';
 
 const About = () => {
   const [pageContent, setPageContent] = useState({});
+  const [values, setValues] = useState([]);
+  const [team, setTeam] = useState([]);
+  const [milestones, setMilestones] = useState([]);
 
   useEffect(() => {
     const content = getPageContent('about');
     setPageContent(content);
+    const valuesData = getValues();
+    setValues(valuesData);
+    const teamData = getTeamMembers();
+    setTeam(teamData);
+    const journeyData = getJourneyMilestones();
+    setMilestones(journeyData);
   }, []);
-  const values = [
-    {
-      icon: Target,
-      title: 'Innovation',
-      description: 'We stay at the forefront of technology to deliver cutting-edge solutions that give our clients a competitive advantage.'
-    },
-    {
-      icon: Heart,
-      title: 'Client Success',
-      description: 'Your success is our success. We are committed to delivering results that exceed expectations and drive real business value.'
-    },
-    {
-      icon: Award,
-      title: 'Excellence',
-      description: 'We maintain the highest standards in everything we do, from strategy development to implementation and support.'
-    },
-    {
-      icon: Users,
-      title: 'Partnership',
-      description: 'We believe in building long-term partnerships with our clients, working together to achieve sustainable growth.'
-    }
-  ];
 
-  const team = [
-    {
-      name: 'Alex Chen',
-      role: 'CEO & AI Strategist',
-      bio: '15+ years in AI and business strategy. Former Microsoft AI lead with expertise in enterprise AI implementation.',
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face'
-    },
-    {
-      name: 'Sarah Rodriguez',
-      role: 'CTO & Technical Lead',
-      bio: 'Expert in scalable AI systems and cloud infrastructure. Previously at Google, specializing in agentic AI solutions.',
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
-    },
-    {
-      name: 'Michael Johnson',
-      role: 'Business Strategy Director',
-      bio: 'MBA from Stanford, 12+ years in management consulting. Helped 200+ startups scale from seed to Series A.',
-      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&crop=face'
-    }
-  ];
-
-  const milestones = [
-    { year: '2020', event: 'Founded OHA System with a vision to democratize AI for small businesses' },
-    { year: '2021', event: 'Launched our first agentic AI solution, helping 20+ businesses automate operations' },
-    { year: '2022', event: 'Expanded to serve 100+ clients across various industries' },
-    { year: '2023', event: 'Achieved 200% average ROI for clients through strategic AI implementations' },
-    { year: '2024', event: 'Recognized as a leading AI consulting firm with 99.9% client satisfaction rate' }
-  ];
+  const getIconComponent = (iconName) => {
+    const icons = {
+      Target,
+      Heart,
+      Award,
+      Users
+    };
+    return icons[iconName] || Target;
+  };
 
   return (
     <div className="pt-20">
