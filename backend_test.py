@@ -146,6 +146,31 @@ def test_mongodb_connection():
         print(f"❌ MongoDB Connection Test: FAILED - {str(e)}")
         return False
 
+def test_environment_configuration():
+    """Test that the backend is reading environment variables correctly"""
+    print("\n=== Testing Environment Configuration ===")
+    try:
+        # We'll test this indirectly by checking if the MongoDB connection works
+        # If the MongoDB connection works, it means the MONGO_URL and DB_NAME env vars are being read correctly
+        
+        # Create a unique status check
+        unique_client_name = f"env_test_{int(time.time())}"
+        post_data = {"client_name": unique_client_name}
+        post_response = requests.post(f"{API_URL}/status", json=post_data)
+        
+        assert post_response.status_code == 200, f"Failed to create status check: {post_response.status_code}"
+        print(f"Successfully created status check with environment-dependent MongoDB connection")
+        
+        # Check that we're using the correct API URL from environment
+        print(f"Using API URL from environment: {API_URL}")
+        assert API_URL == f"{BACKEND_URL}/api", f"API URL mismatch: {API_URL} != {BACKEND_URL}/api"
+        
+        print("✅ Environment Configuration: PASSED")
+        return True
+    except Exception as e:
+        print(f"❌ Environment Configuration Test: FAILED - {str(e)}")
+        return False
+
 def run_all_tests():
     """Run all tests and return overall result"""
     print("\n=== OHA System Backend API Tests ===")
@@ -156,6 +181,7 @@ def run_all_tests():
     status_result = test_status_endpoints()
     cors_result = test_cors_configuration()
     mongodb_result = test_mongodb_connection()
+    env_result = test_environment_configuration()
     
     # Print summary
     print("\n=== Test Summary ===")
@@ -163,9 +189,10 @@ def run_all_tests():
     print(f"Status Endpoints: {'✅ PASSED' if status_result else '❌ FAILED'}")
     print(f"CORS Configuration: {'✅ PASSED' if cors_result else '❌ FAILED'}")
     print(f"MongoDB Connection: {'✅ PASSED' if mongodb_result else '❌ FAILED'}")
+    print(f"Environment Configuration: {'✅ PASSED' if env_result else '❌ FAILED'}")
     
     # Overall result
-    overall_result = all([health_result, status_result, cors_result, mongodb_result])
+    overall_result = all([health_result, status_result, cors_result, mongodb_result, env_result])
     print(f"\nOverall Result: {'✅ PASSED' if overall_result else '❌ FAILED'}")
     
     return overall_result
