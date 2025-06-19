@@ -219,10 +219,10 @@ const Home = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Client <span className="text-gradient">Success Stories</span>
+              {pageContent.testimonialsTitle || 'Client'} <span className="text-gradient">Success Stories</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Hear from business leaders who have transformed their operations with our solutions.
+              {pageContent.testimonialsSubtitle || 'Hear from business leaders who have transformed their operations with our solutions.'}
             </p>
           </motion.div>
 
