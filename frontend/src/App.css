@@ -20,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  height: 100%;
 }
 
 body {
@@ -27,6 +28,20 @@ body {
   line-height: 1.6;
   color: var(--black);
   background-color: var(--white);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  height: 100%;
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+  height: 100%;
 }
 
 .gradient-background {
@@ -80,6 +95,33 @@ body {
   50% { opacity: 0.8; }
 }
 
+/* Admin Layout Specific Styles */
+.admin-layout {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.admin-sidebar {
+  height: 100vh;
+  max-height: 100vh;
+}
+
+.admin-main-content {
+  height: 100vh;
+  max-height: 100vh;
+}
+
+/* Fix for Mac Safari */
+@supports (-webkit-appearance: none) {
+  .admin-layout,
+  .admin-sidebar,
+  .admin-main-content {
+    height: 100vh;
+    height: -webkit-fill-available;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -96,4 +138,39 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--dark-blue);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-blue) var(--off-white);
+}
+
+/* Ensure proper flexbox behavior on all browsers */
+.flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.flex-col {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.flex-1 {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 0%;
+  flex: 1 1 0%;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
