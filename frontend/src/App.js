@@ -26,7 +26,7 @@ function App() {
     <div className="App">
       <Router>
         <Routes>
-          {/* Admin Routes */}
+          {/* Admin Routes - These must come first to avoid conflicts */}
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={
             <ProtectedRoute>
@@ -64,19 +64,57 @@ function App() {
             </ProtectedRoute>
           } />
 
-          {/* Public Routes */}
-          <Route path="/*" element={
+          {/* Public Routes with Layout */}
+          <Route path="/" element={
             <div className="flex flex-col min-h-screen">
               <Header />
               <main className="flex-grow">
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/case-studies" element={<CaseStudies />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/contact" element={<Contact />} />
-                </Routes>
+                <Home />
+              </main>
+              <Footer />
+            </div>
+          } />
+          <Route path="/services" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <Services />
+              </main>
+              <Footer />
+            </div>
+          } />
+          <Route path="/about" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <About />
+              </main>
+              <Footer />
+            </div>
+          } />
+          <Route path="/case-studies" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <CaseStudies />
+              </main>
+              <Footer />
+            </div>
+          } />
+          <Route path="/blog" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <Blog />
+              </main>
+              <Footer />
+            </div>
+          } />
+          <Route path="/contact" element={
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <Contact />
               </main>
               <Footer />
             </div>
