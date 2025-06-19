@@ -37,37 +37,37 @@ function App() {
     <div className="App">
       <Router>
         <Routes>
-          {/* Admin Routes - Must be exact and come first */}
-          <Route exact path="/admin" element={<AdminLogin />} />
-          <Route exact path="/admin/dashboard" element={
+          {/* Admin Routes - Must come first and be exact */}
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={
             <ProtectedRoute>
               <AdminLayout>
                 <Dashboard />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route exact path="/admin/users" element={
+          <Route path="/admin/users" element={
             <ProtectedRoute>
               <AdminLayout>
                 <UserManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route exact path="/admin/pages" element={
+          <Route path="/admin/pages" element={
             <ProtectedRoute>
               <AdminLayout>
                 <PageManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route exact path="/admin/contact" element={
+          <Route path="/admin/contact" element={
             <ProtectedRoute>
               <AdminLayout>
                 <ContactManagement />
               </AdminLayout>
             </ProtectedRoute>
           } />
-          <Route exact path="/admin/settings" element={
+          <Route path="/admin/settings" element={
             <ProtectedRoute>
               <AdminLayout>
                 <Settings />
@@ -76,32 +76,32 @@ function App() {
           } />
 
           {/* Public Routes with Layout */}
-          <Route exact path="/" element={
+          <Route path="/" element={
             <PublicLayout>
               <Home />
             </PublicLayout>
           } />
-          <Route exact path="/services" element={
+          <Route path="/services" element={
             <PublicLayout>
               <Services />
             </PublicLayout>
           } />
-          <Route exact path="/about" element={
+          <Route path="/about" element={
             <PublicLayout>
               <About />
             </PublicLayout>
           } />
-          <Route exact path="/case-studies" element={
+          <Route path="/case-studies" element={
             <PublicLayout>
               <CaseStudies />
             </PublicLayout>
           } />
-          <Route exact path="/blog" element={
+          <Route path="/blog" element={
             <PublicLayout>
               <Blog />
             </PublicLayout>
           } />
-          <Route exact path="/contact" element={
+          <Route path="/contact" element={
             <PublicLayout>
               <Contact />
             </PublicLayout>
