@@ -10,7 +10,7 @@ import {
   AlertCircle,
   CheckCircle
 } from 'lucide-react';
-import { getPageData, updatePageData } from '../utils/auth';
+import { updatePageContent } from '../../utils/contentManager';
 
 const PageManagement = () => {
   const [selectedPage, setSelectedPage] = useState('home');
@@ -19,7 +19,6 @@ const PageManagement = () => {
   const [formData, setFormData] = useState({});
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
-  const [previewMode, setPreviewMode] = useState(false);
 
   const pages = [
     { id: 'home', name: 'Home Page', icon: FileText },
@@ -34,28 +33,77 @@ const PageManagement = () => {
     home: [
       { key: 'heroTitle', label: 'Hero Title', type: 'text' },
       { key: 'heroSubtitle', label: 'Hero Subtitle', type: 'textarea' },
-      { key: 'ctaText', label: 'CTA Button Text', type: 'text' }
+      { key: 'ctaText', label: 'Hero CTA Button Text', type: 'text' },
+      { key: 'featuresTitle', label: 'Features Section Title', type: 'text' },
+      { key: 'featuresSubtitle', label: 'Features Section Subtitle', type: 'textarea' },
+      { key: 'statsTitle', label: 'Stats Section Title', type: 'text' },
+      { key: 'statsSubtitle', label: 'Stats Section Subtitle', type: 'textarea' },
+      { key: 'testimonialsTitle', label: 'Testimonials Section Title', type: 'text' },
+      { key: 'testimonialsSubtitle', label: 'Testimonials Section Subtitle', type: 'textarea' },
+      { key: 'ctaTitle', label: 'Final CTA Section Title', type: 'text' },
+      { key: 'ctaSubtitle', label: 'Final CTA Section Subtitle', type: 'textarea' },
+      { key: 'ctaButtonText', label: 'Final CTA Button Text', type: 'text' }
     ],
     services: [
       { key: 'title', label: 'Page Title', type: 'text' },
-      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' }
+      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' },
+      { key: 'processTitle', label: 'Process Section Title', type: 'text' },
+      { key: 'processSubtitle', label: 'Process Section Subtitle', type: 'textarea' },
+      { key: 'additionalTitle', label: 'Additional Services Title', type: 'text' },
+      { key: 'additionalSubtitle', label: 'Additional Services Subtitle', type: 'textarea' },
+      { key: 'ctaTitle', label: 'CTA Section Title', type: 'text' },
+      { key: 'ctaSubtitle', label: 'CTA Section Subtitle', type: 'textarea' },
+      { key: 'ctaButtonText', label: 'CTA Button Text', type: 'text' }
     ],
     about: [
       { key: 'title', label: 'Page Title', type: 'text' },
       { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' },
-      { key: 'mission', label: 'Mission Statement', type: 'textarea' }
+      { key: 'missionTitle', label: 'Mission Section Title', type: 'text' },
+      { key: 'mission', label: 'Mission Statement', type: 'textarea' },
+      { key: 'missionDescription', label: 'Mission Description', type: 'textarea' },
+      { key: 'visionTitle', label: 'Vision Section Title', type: 'text' },
+      { key: 'vision', label: 'Vision Statement', type: 'textarea' },
+      { key: 'valuesTitle', label: 'Values Section Title', type: 'text' },
+      { key: 'valuesSubtitle', label: 'Values Section Subtitle', type: 'textarea' },
+      { key: 'teamTitle', label: 'Team Section Title', type: 'text' },
+      { key: 'teamSubtitle', label: 'Team Section Subtitle', type: 'textarea' },
+      { key: 'journeyTitle', label: 'Journey Section Title', type: 'text' },
+      { key: 'journeySubtitle', label: 'Journey Section Subtitle', type: 'textarea' },
+      { key: 'ctaTitle', label: 'CTA Section Title', type: 'text' },
+      { key: 'ctaSubtitle', label: 'CTA Section Subtitle', type: 'textarea' },
+      { key: 'ctaButtonText', label: 'CTA Button Text', type: 'text' }
     ],
     caseStudies: [
       { key: 'title', label: 'Page Title', type: 'text' },
-      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' }
+      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' },
+      { key: 'impactTitle', label: 'Industry Impact Title', type: 'text' },
+      { key: 'impactSubtitle', label: 'Industry Impact Subtitle', type: 'textarea' },
+      { key: 'storiesTitle', label: 'Success Stories Title', type: 'text' },
+      { key: 'storiesSubtitle', label: 'Success Stories Subtitle', type: 'textarea' },
+      { key: 'frameworkTitle', label: 'Framework Section Title', type: 'text' },
+      { key: 'frameworkSubtitle', label: 'Framework Section Subtitle', type: 'textarea' },
+      { key: 'ctaTitle', label: 'CTA Section Title', type: 'text' },
+      { key: 'ctaSubtitle', label: 'CTA Section Subtitle', type: 'textarea' },
+      { key: 'ctaButtonText', label: 'CTA Button Text', type: 'text' }
     ],
     blog: [
       { key: 'title', label: 'Page Title', type: 'text' },
-      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' }
+      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' },
+      { key: 'featuredTitle', label: 'Featured Article Section Title', type: 'text' },
+      { key: 'newsletterTitle', label: 'Newsletter Section Title', type: 'text' },
+      { key: 'newsletterSubtitle', label: 'Newsletter Section Subtitle', type: 'textarea' },
+      { key: 'newsletterButtonText', label: 'Newsletter Button Text', type: 'text' },
+      { key: 'newsletterDisclaimer', label: 'Newsletter Disclaimer', type: 'textarea' }
     ],
     contact: [
       { key: 'title', label: 'Page Title', type: 'text' },
-      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' }
+      { key: 'subtitle', label: 'Page Subtitle', type: 'textarea' },
+      { key: 'contactTitle', label: 'Contact Section Title', type: 'text' },
+      { key: 'contactSubtitle', label: 'Contact Section Subtitle', type: 'textarea' },
+      { key: 'formTitle', label: 'Contact Form Title', type: 'text' },
+      { key: 'formSubtitle', label: 'Contact Form Subtitle', type: 'textarea' },
+      { key: 'whyChooseTitle', label: 'Why Choose Section Title', type: 'text' },
+      { key: 'nextStepsTitle', label: 'Next Steps Section Title', type: 'text' }
     ]
   };
 
@@ -64,9 +112,16 @@ const PageManagement = () => {
   }, [selectedPage]);
 
   const loadPageData = (page) => {
-    const data = getPageData(page);
-    setPageData(data);
-    setFormData(data);
+    try {
+      const pagesData = JSON.parse(localStorage.getItem('oha_pages_data') || '{}');
+      const data = pagesData[page] || {};
+      setPageData(data);
+      setFormData(data);
+    } catch (error) {
+      console.error('Error loading page data:', error);
+      setPageData({});
+      setFormData({});
+    }
   };
 
   const handleEdit = (field) => {
@@ -77,17 +132,23 @@ const PageManagement = () => {
 
   const handleSave = (field) => {
     try {
-      const updatedData = {
-        ...pageData,
+      const updatedContent = {
         [field.key]: formData[field.key]
       };
       
-      updatePageData(selectedPage, updatedData);
-      setPageData(updatedData);
-      setEditingField(null);
-      setSuccess(`${field.label} updated successfully`);
-      setTimeout(() => setSuccess(''), 3000);
+      const result = updatePageContent(selectedPage, updatedContent);
+      
+      if (result) {
+        setPageData(prev => ({ ...prev, ...updatedContent }));
+        setEditingField(null);
+        setSuccess(`${field.label} updated successfully`);
+        setTimeout(() => setSuccess(''), 3000);
+      } else {
+        setError('Failed to update page data');
+        setTimeout(() => setError(''), 3000);
+      }
     } catch (err) {
+      console.error('Save error:', err);
       setError('Failed to update page data');
       setTimeout(() => setError(''), 3000);
     }
@@ -106,7 +167,15 @@ const PageManagement = () => {
   };
 
   const handlePreview = () => {
-    window.open('/', '_blank');
+    const pageMap = {
+      home: '/',
+      services: '/services',
+      about: '/about',
+      caseStudies: '/case-studies',
+      blog: '/blog',
+      contact: '/contact'
+    };
+    window.open(pageMap[selectedPage] || '/', '_blank');
   };
 
   return (
@@ -193,7 +262,7 @@ const PageManagement = () => {
               )}
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-6 max-h-96 overflow-y-auto">
               {pageFields[selectedPage]?.map((field) => (
                 <div key={field.key} className="border border-gray-200 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-3">
@@ -231,7 +300,7 @@ const PageManagement = () => {
                         value={formData[field.key] || ''}
                         onChange={(e) => handleInputChange(field.key, e.target.value)}
                         rows={4}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 resize-none"
                         placeholder={`Enter ${field.label.toLowerCase()}`}
                       />
                     ) : (
@@ -239,7 +308,7 @@ const PageManagement = () => {
                         type="text"
                         value={formData[field.key] || ''}
                         onChange={(e) => handleInputChange(field.key, e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
                         placeholder={`Enter ${field.label.toLowerCase()}`}
                       />
                     )
@@ -278,7 +347,7 @@ const PageManagement = () => {
             {pageData.lastUpdated ? new Date(pageData.lastUpdated).toLocaleDateString() : 'Never'}
           </div>
           <div>
-            <span className="font-medium">Status:</span> Published
+            <span className="font-medium">Fields Available:</span> {pageFields[selectedPage]?.length || 0}
           </div>
         </div>
       </div>
