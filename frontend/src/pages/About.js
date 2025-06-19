@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Award, Target, Heart, ArrowRight } from 'lucide-react';
+import { getPageContent } from '../utils/contentManager';
 
 const About = () => {
+  const [pageContent, setPageContent] = useState({});
+
+  useEffect(() => {
+    const content = getPageContent('about');
+    setPageContent(content);
+  }, []);
   const values = [
     {
       icon: Target,
