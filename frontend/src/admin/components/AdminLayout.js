@@ -33,29 +33,20 @@ const AdminLayout = ({ children }) => {
   ];
 
   return (
-    <div className="h-screen flex overflow-hidden bg-gray-100">
+    <div className="min-h-screen bg-gray-100">
       {/* Mobile sidebar backdrop */}
-      <AnimatePresence>
-        {sidebarOpen && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
-      </AnimatePresence>
+      {sidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-      {/* Sidebar */}
-      <motion.div 
-        initial={false}
-        animate={{ 
-          x: sidebarOpen ? 0 : '-100%'
-        }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className={`fixed inset-y-0 left-0 z-30 w-64 bg-white shadow-xl transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 flex flex-col`}
-      >
+      {/* Sidebar - Always visible on desktop, toggleable on mobile */}
+      <div className={`fixed inset-y-0 left-0 z-30 w-64 bg-white shadow-xl transform transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+      } lg:static lg:inset-0 lg:flex lg:flex-col lg:w-64`}>
+        
         {/* Sidebar Header */}
         <div className="flex items-center justify-between h-16 px-6 bg-gradient-to-r from-blue-800 to-blue-900 flex-shrink-0">
           <h1 className="text-xl font-bold text-white">OHA Admin</h1>
@@ -108,10 +99,10 @@ const AdminLayout = ({ children }) => {
             <span>Sign out</span>
           </button>
         </div>
-      </motion.div>
+      </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="lg:pl-64">
         {/* Top bar */}
         <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-4 sm:px-6 lg:px-8 flex-shrink-0">
           <div className="flex items-center justify-between">
@@ -130,10 +121,8 @@ const AdminLayout = ({ children }) => {
         </div>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto focus:outline-none">
-          <div className="p-4 sm:p-6 lg:p-8 h-full">
-            {children}
-          </div>
+        <main className="p-4 sm:p-6 lg:p-8">
+          {children}
         </main>
       </div>
     </div>
