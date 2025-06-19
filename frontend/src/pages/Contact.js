@@ -337,7 +337,7 @@ const Contact = () => {
 
               <div className="glass-effect p-6 rounded-2xl">
                 <h4 className="text-xl font-bold text-gray-900 mb-4">
-                  What Happens Next?
+                  {pageContent.nextStepsTitle || 'What Happens Next?'}
                 </h4>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
