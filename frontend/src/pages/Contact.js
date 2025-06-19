@@ -122,10 +122,10 @@ const Contact = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Get in <span className="text-gradient">Touch</span>
+              {pageContent.contactTitle || 'Get in'} <span className="text-gradient">Touch</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Multiple ways to reach us - choose what works best for you.
+              {pageContent.contactSubtitle || 'Multiple ways to reach us - choose what works best for you.'}
             </p>
           </motion.div>
 
