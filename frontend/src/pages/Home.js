@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Users, TrendingUp, Brain, Shield, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getPageContent } from '../utils/contentManager';
 
 const Home = () => {
+  const [pageContent, setPageContent] = useState({});
+
+  useEffect(() => {
+    const content = getPageContent('home');
+    setPageContent(content);
+  }, []);
+
   const features = [
     {
       icon: Brain,
@@ -76,9 +84,9 @@ const Home = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
-              Transform Your Business with
+              {pageContent.heroTitle || 'Transform Your Business with'}
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 to-white">
-                Agentic AI Solutions
+                {pageContent.heroTitle ? '' : 'Agentic AI Solutions'}
               </span>
             </motion.h1>
             
@@ -88,8 +96,7 @@ const Home = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
-              Empowering small businesses and startups with cutting-edge AI technology, 
-              strategic consulting, and innovative solutions that drive unprecedented growth.
+              {pageContent.heroSubtitle || 'Empowering small businesses and startups with cutting-edge AI technology, strategic consulting, and innovative solutions that drive unprecedented growth.'}
             </motion.p>
             
             <motion.div 
@@ -103,7 +110,7 @@ const Home = () => {
                 whileTap={{ scale: 0.95 }}
                 className="bg-white text-blue-800 px-8 py-4 rounded-xl font-bold text-lg shadow-premium hover:shadow-glow transition-all duration-300 flex items-center space-x-2"
               >
-                <span>Get Free Basic Consultation</span>
+                <span>{pageContent.ctaText || 'Get Free Basic Consultation'}</span>
                 <ArrowRight size={24} />
               </motion.button>
               
@@ -269,7 +276,7 @@ const Home = () => {
               whileTap={{ scale: 0.95 }}
               className="gradient-background text-white px-12 py-4 rounded-xl font-bold text-xl shadow-premium hover:shadow-glow transition-all duration-300 inline-flex items-center space-x-3"
             >
-              <span>Start Your Free Consultation</span>
+              <span>{pageContent.ctaText || 'Start Your Free Consultation'}</span>
               <ArrowRight size={24} />
             </motion.button>
           </motion.div>
