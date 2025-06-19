@@ -95,8 +95,8 @@ const Blog = () => {
   const [selectedCategory, setSelectedCategory] = React.useState('All');
 
   const filteredPosts = selectedCategory === 'All' 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === selectedCategory);
+    ? sampleBlogPosts 
+    : sampleBlogPosts.filter(post => post.category === selectedCategory);
 
   return (
     <div className="pt-20">
