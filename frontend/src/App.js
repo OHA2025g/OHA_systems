@@ -69,6 +69,48 @@ function App() {
               </AdminLayout>
             </ProtectedRoute>
           } />
+          <Route path="/admin/services" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <ServicesManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/values" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <ValuesManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/team" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <TeamManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/journey" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <JourneyManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/case-studies" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <CaseStudiesManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/blog" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <BlogManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
 
           {/* Public Routes */}
           <Route path="/" element={
