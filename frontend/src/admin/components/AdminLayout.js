@@ -33,6 +33,12 @@ const AdminLayout = ({ children }) => {
   const navigation = [
     { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Page Management', href: '/admin/pages', icon: FileText },
+    { name: 'Services', href: '/admin/services', icon: Briefcase },
+    { name: 'Values', href: '/admin/values', icon: Heart },
+    { name: 'Team', href: '/admin/team', icon: UserCheck },
+    { name: 'Journey', href: '/admin/journey', icon: MapPin },
+    { name: 'Case Studies', href: '/admin/case-studies', icon: BookOpen },
+    { name: 'Blog', href: '/admin/blog', icon: Edit },
     { name: 'User Management', href: '/admin/users', icon: Users },
     { name: 'Contact Details', href: '/admin/contact', icon: Phone },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
