@@ -18,6 +18,12 @@ import UserManagement from './admin/pages/UserManagement';
 import PageManagement from './admin/pages/PageManagement';
 import ContactManagement from './admin/pages/ContactManagement';
 import Settings from './admin/pages/Settings';
+import ServicesManagement from './admin/pages/ServicesManagement';
+import ValuesManagement from './admin/pages/ValuesManagement';
+import TeamManagement from './admin/pages/TeamManagement';
+import JourneyManagement from './admin/pages/JourneyManagement';
+import CaseStudiesManagement from './admin/pages/CaseStudiesManagement';
+import BlogManagement from './admin/pages/BlogManagement';
 
 import './App.css';
 
