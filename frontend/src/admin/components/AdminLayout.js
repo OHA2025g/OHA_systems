@@ -9,7 +9,13 @@ import {
   Settings, 
   LogOut,
   Menu,
-  X
+  X,
+  Briefcase,
+  Heart,
+  UserCheck,
+  MapPin,
+  BookOpen,
+  Edit
 } from 'lucide-react';
 import { logout, getCurrentUser } from '../utils/auth';
 
