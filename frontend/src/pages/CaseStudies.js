@@ -150,10 +150,10 @@ const CaseStudies = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Success <span className="text-gradient">Stories</span>
+              {pageContent.storiesTitle || 'Success'} <span className="text-gradient">Stories</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Discover how we've helped businesses achieve remarkable transformations and measurable results.
+              {pageContent.storiesSubtitle || 'Discover how we\'ve helped businesses achieve remarkable transformations and measurable results.'}
             </p>
           </motion.div>
 
