@@ -53,32 +53,7 @@ const Contact = () => {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: 'Email Us',
-      details: 'contact@ohasystem.com',
-      subtitle: 'We respond within 24 hours'
-    },
-    {
-      icon: Phone,
-      title: 'Call Us',
-      details: '+1 (555) 123-4567',
-      subtitle: 'Mon-Fri, 9AM-6PM PST'
-    },
-    {
-      icon: MapPin,
-      title: 'Visit Us',
-      details: 'San Francisco, CA',
-      subtitle: 'Schedule an appointment'
-    },
-    {
-      icon: Clock,
-      title: 'Business Hours',
-      details: 'Mon-Fri: 9AM-6PM PST',
-      subtitle: 'Weekend consultations available'
-    }
-  ];
+  const [contactInfo, setContactInfo] = useState([]);
 
   const services = [
     'Agentic AI Solutions',
