@@ -14,7 +14,7 @@ import {
   Twitter,
   Facebook
 } from 'lucide-react';
-import { getContactData, updateContactData } from '../utils/auth';
+import { updateContactInfo } from '../../utils/contentManager';
 
 const ContactManagement = () => {
   const [contactData, setContactData] = useState({});
@@ -83,12 +83,18 @@ const ContactManagement = () => {
   }, []);
 
   const loadContactData = () => {
-    const data = getContactData();
-    setContactData(data);
-    setFormData({
-      ...data,
-      ...data.socialMedia
-    });
+    try {
+      const data = JSON.parse(localStorage.getItem('oha_contact_data') || '{}');
+      setContactData(data);
+      setFormData({
+        ...data,
+        ...data.socialMedia
+      });
+    } catch (error) {
+      console.error('Error loading contact data:', error);
+      setContactData({});
+      setFormData({});
+    }
   };
 
   const handleEdit = (field) => {
@@ -112,12 +118,19 @@ const ContactManagement = () => {
         updatedData[field.key] = formData[field.key];
       }
       
-      updateContactData(updatedData);
-      setContactData(updatedData);
-      setEditingField(null);
-      setSuccess(`${field.label} updated successfully`);
-      setTimeout(() => setSuccess(''), 3000);
+      const result = updateContactInfo(updatedData);
+      
+      if (result) {
+        setContactData(updatedData);
+        setEditingField(null);
+        setSuccess(`${field.label} updated successfully`);
+        setTimeout(() => setSuccess(''), 3000);
+      } else {
+        setError('Failed to update contact information');
+        setTimeout(() => setError(''), 3000);
+      }
     } catch (err) {
+      console.error('Save error:', err);
       setError('Failed to update contact information');
       setTimeout(() => setError(''), 3000);
     }
@@ -224,7 +237,7 @@ const ContactManagement = () => {
                     type={field.type}
                     value={formData[field.key] || ''}
                     onChange={(e) => handleInputChange(field.key, e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
                     placeholder={field.placeholder}
                   />
                 ) : (
@@ -285,7 +298,7 @@ const ContactManagement = () => {
                     type={field.type}
                     value={formData[field.key] || ''}
                     onChange={(e) => handleInputChange(field.key, e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
                     placeholder={field.placeholder}
                   />
                 ) : (
