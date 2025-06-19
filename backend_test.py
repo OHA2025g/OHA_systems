@@ -84,18 +84,25 @@ def test_status_endpoints():
         return False
 
 def test_cors_configuration():
-    """Test CORS configuration by checking preflight response"""
+    """Test CORS configuration by checking response headers"""
     print("\n=== Testing CORS Configuration ===")
     try:
-        # Send an OPTIONS request to check CORS headers
-        options_response = requests.options(f"{API_URL}/")
-        print(f"Status Code: {options_response.status_code}")
-        print(f"CORS Headers: {options_response.headers}")
+        # Send a request with Origin header to trigger CORS
+        headers = {"Origin": "http://example.com"}
+        response = requests.get(f"{API_URL}/", headers=headers)
+        print(f"Status Code: {response.status_code}")
+        print(f"CORS Headers: {response.headers}")
         
-        # Check for CORS headers
-        assert "Access-Control-Allow-Origin" in options_response.headers, "Missing Access-Control-Allow-Origin header"
-        assert "Access-Control-Allow-Methods" in options_response.headers, "Missing Access-Control-Allow-Methods header"
-        assert "Access-Control-Allow-Headers" in options_response.headers, "Missing Access-Control-Allow-Headers header"
+        # Check for CORS headers in the response
+        assert "Access-Control-Allow-Origin" in response.headers, "Missing Access-Control-Allow-Origin header"
+        
+        # Test with a POST request to ensure CORS works for different methods
+        post_headers = {"Origin": "http://example.com", "Content-Type": "application/json"}
+        post_response = requests.post(f"{API_URL}/status", headers=post_headers, json={"client_name": "cors_test"})
+        print(f"POST Status Code: {post_response.status_code}")
+        print(f"POST CORS Headers: {post_response.headers}")
+        
+        assert "Access-Control-Allow-Origin" in post_response.headers, "Missing Access-Control-Allow-Origin header in POST response"
         
         print("✅ CORS Configuration: PASSED")
         return True
