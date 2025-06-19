@@ -13,63 +13,6 @@ const CaseStudies = () => {
     const caseStudiesData = getCaseStudies();
     setCaseStudies(caseStudiesData);
   }, []);
-  const caseStudies = [
-    {
-      title: 'TechStart Inc. - AI-Powered Customer Service Revolution',
-      industry: 'SaaS Technology',
-      challenge: 'Manual customer support was overwhelming their small team, leading to delayed responses and customer churn.',
-      solution: 'Implemented an intelligent AI agent system that handles 80% of customer inquiries autonomously while seamlessly escalating complex issues to human agents.',
-      results: [
-        { metric: '300%', description: 'Increase in customer satisfaction' },
-        { metric: '75%', description: 'Reduction in response time' },
-        { metric: '$500K', description: 'Annual cost savings' },
-        { metric: '90%', description: 'First-contact resolution rate' }
-      ],
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-      testimonial: {
-        text: "OHA System's AI solution transformed our customer service from a cost center into a competitive advantage. We now handle 5x more customers with the same team size.",
-        author: "Sarah Johnson",
-        role: "CEO, TechStart Inc."
-      }
-    },
-    {
-      title: 'GrowthCorp - Strategic Business Transformation',
-      industry: 'E-commerce',
-      challenge: 'Struggling to scale operations efficiently while maintaining quality and customer experience during rapid growth.',
-      solution: 'Developed a comprehensive growth strategy with AI-powered inventory management and predictive analytics for demand forecasting.',
-      results: [
-        { metric: '250%', description: 'Revenue growth in 18 months' },
-        { metric: '40%', description: 'Reduction in inventory costs' },
-        { metric: '95%', description: 'Order fulfillment accuracy' },
-        { metric: '15x', description: 'Increase in operational efficiency' }
-      ],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
-      testimonial: {
-        text: "The strategic roadmap and AI implementations provided by OHA System enabled us to scale from $2M to $10M in revenue while maintaining our quality standards.",
-        author: "Michael Chen",
-        role: "Founder, GrowthCorp"
-      }
-    },
-    {
-      title: 'InnovateLab - Digital Transformation & Automation',
-      industry: 'Consulting Services',
-      challenge: 'Time-intensive manual processes were limiting their ability to take on new clients and grow their consulting practice.',
-      solution: 'Implemented end-to-end process automation with AI-driven project management and client communication systems.',
-      results: [
-        { metric: '400%', description: 'Increase in project capacity' },
-        { metric: '60%', description: 'Reduction in project delivery time' },
-        { metric: '99.5%', description: 'Client satisfaction rate' },
-        { metric: '$1.2M', description: 'Additional annual revenue' }
-      ],
-      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
-      testimonial: {
-        text: "OHA System didn't just automate our processes; they reimagined how we deliver value to our clients. We're now the most efficient consultancy in our market.",
-        author: "Emily Rodriguez",
-        role: "Managing Partner, InnovateLab"
-      }
-    }
-  ];
-
   const industryStats = [
     { industry: 'Technology', projects: '25+', avgROI: '280%' },
     { industry: 'E-commerce', projects: '15+', avgROI: '320%' },
