@@ -8,6 +8,202 @@ export const JOURNEY_STORAGE_KEY = 'oha_journey_data';
 export const CASE_STUDIES_STORAGE_KEY = 'oha_case_studies_data';
 export const BLOG_POSTS_STORAGE_KEY = 'oha_blog_posts_data';
 
+// Default data functions - MUST be defined before they are used
+const getDefaultServices = () => [
+  {
+    id: '1',
+    icon: 'Brain',
+    title: 'Agentic AI Solutions',
+    description: 'Implement autonomous AI agents that revolutionize your business processes.',
+    features: [
+      'Custom AI Agent Development',
+      'Process Automation',
+      'Intelligent Decision Making',
+      'Real-time Analytics',
+      '24/7 AI Support Systems'
+    ],
+    price: 'Starting at $15,000',
+    popular: true
+  },
+  {
+    id: '2',
+    icon: 'Shield',
+    title: 'IT Consulting',
+    description: 'Comprehensive technology strategy and infrastructure modernization.',
+    features: [
+      'Technology Assessment',
+      'Infrastructure Planning',
+      'Security Implementation',
+      'Cloud Migration',
+      'System Integration'
+    ],
+    price: 'Starting at $5,000',
+    popular: false
+  },
+  {
+    id: '3',
+    icon: 'Target',
+    title: 'Business Strategy',
+    description: 'Data-driven strategic planning for accelerated growth and efficiency.',
+    features: [
+      'Strategic Planning',
+      'Market Analysis',
+      'Performance Optimization',
+      'Growth Strategy',
+      'ROI Maximization'
+    ],
+    price: 'Starting at $8,000',
+    popular: false
+  }
+];
+
+const getDefaultValues = () => [
+  {
+    id: '1',
+    icon: 'Target',
+    title: 'Innovation',
+    description: 'We stay at the forefront of technology to deliver cutting-edge solutions that give our clients a competitive advantage.'
+  },
+  {
+    id: '2',
+    icon: 'Heart',
+    title: 'Client Success',
+    description: 'Your success is our success. We are committed to delivering results that exceed expectations and drive real business value.'
+  },
+  {
+    id: '3',
+    icon: 'Award',
+    title: 'Excellence',
+    description: 'We maintain the highest standards in everything we do, from strategy development to implementation and support.'
+  },
+  {
+    id: '4',
+    icon: 'Users',
+    title: 'Partnership',
+    description: 'We believe in building long-term partnerships with our clients, working together to achieve sustainable growth.'
+  }
+];
+
+const getDefaultTeam = () => [
+  {
+    id: '1',
+    name: 'Alex Chen',
+    role: 'CEO & AI Strategist',
+    bio: '15+ years in AI and business strategy. Former Microsoft AI lead with expertise in enterprise AI implementation.',
+    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face'
+  },
+  {
+    id: '2',
+    name: 'Sarah Rodriguez',
+    role: 'CTO & Technical Lead',
+    bio: 'Expert in scalable AI systems and cloud infrastructure. Previously at Google, specializing in agentic AI solutions.',
+    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
+  },
+  {
+    id: '3',
+    name: 'Michael Johnson',
+    role: 'Business Strategy Director',
+    bio: 'MBA from Stanford, 12+ years in management consulting. Helped 200+ startups scale from seed to Series A.',
+    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&crop=face'
+  }
+];
+
+const getDefaultJourney = () => [
+  {
+    id: '1',
+    year: '2020',
+    event: 'Founded OHA System with a vision to democratize AI for small businesses'
+  },
+  {
+    id: '2',
+    year: '2021',
+    event: 'Launched our first agentic AI solution, helping 20+ businesses automate operations'
+  },
+  {
+    id: '3',
+    year: '2022',
+    event: 'Expanded to serve 100+ clients across various industries'
+  },
+  {
+    id: '4',
+    year: '2023',
+    event: 'Achieved 200% average ROI for clients through strategic AI implementations'
+  },
+  {
+    id: '5',
+    year: '2024',
+    event: 'Recognized as a leading AI consulting firm with 99.9% client satisfaction rate'
+  }
+];
+
+const getDefaultCaseStudies = () => [
+  {
+    id: '1',
+    title: 'TechStart Inc. - AI-Powered Customer Service Revolution',
+    industry: 'SaaS Technology',
+    challenge: 'Manual customer support was overwhelming their small team, leading to delayed responses and customer churn.',
+    solution: 'Implemented an intelligent AI agent system that handles 80% of customer inquiries autonomously while seamlessly escalating complex issues to human agents.',
+    results: [
+      { metric: '300%', description: 'Increase in customer satisfaction' },
+      { metric: '75%', description: 'Reduction in response time' },
+      { metric: '$500K', description: 'Annual cost savings' },
+      { metric: '90%', description: 'First-contact resolution rate' }
+    ],
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
+    testimonial: {
+      text: "OHA System's AI solution transformed our customer service from a cost center into a competitive advantage. We now handle 5x more customers with the same team size.",
+      author: "Sarah Johnson",
+      role: "CEO, TechStart Inc."
+    }
+  },
+  {
+    id: '2',
+    title: 'GrowthCorp - Strategic Business Transformation',
+    industry: 'E-commerce',
+    challenge: 'Struggling to scale operations efficiently while maintaining quality and customer experience during rapid growth.',
+    solution: 'Developed a comprehensive growth strategy with AI-powered inventory management and predictive analytics for demand forecasting.',
+    results: [
+      { metric: '250%', description: 'Revenue growth in 18 months' },
+      { metric: '40%', description: 'Reduction in inventory costs' },
+      { metric: '95%', description: 'Order fulfillment accuracy' },
+      { metric: '15x', description: 'Increase in operational efficiency' }
+    ],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+    testimonial: {
+      text: "The strategic roadmap and AI implementations provided by OHA System enabled us to scale from $2M to $10M in revenue while maintaining our quality standards.",
+      author: "Michael Chen",
+      role: "Founder, GrowthCorp"
+    }
+  }
+];
+
+const getDefaultBlogPosts = () => [
+  {
+    id: '1',
+    title: 'The Future of Agentic AI: Transforming Business Operations in 2024',
+    excerpt: 'Discover how autonomous AI agents are revolutionizing the way businesses operate, make decisions, and serve customers. Learn about the latest trends and practical implementation strategies.',
+    author: 'Alex Chen',
+    date: '2024-01-15',
+    readTime: '8 min read',
+    category: 'AI Strategy',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+    featured: true,
+    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...'
+  },
+  {
+    id: '2',
+    title: 'Small Business Digital Transformation: A Step-by-Step Guide',
+    excerpt: 'Learn how small businesses can successfully navigate digital transformation without overwhelming their resources or disrupting operations.',
+    author: 'Sarah Rodriguez',
+    date: '2024-01-12',
+    readTime: '6 min read',
+    category: 'Digital Transformation',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop',
+    featured: false,
+    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...'
+  }
+];
+
 // Get page content from localStorage
 export const getPageContent = (page) => {
   try {
