@@ -124,7 +124,7 @@ const Blog = () => {
             className="mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">
-              Featured <span className="text-gradient">Article</span>
+              {pageContent.featuredTitle || 'Featured'} <span className="text-gradient">Article</span>
             </h2>
           </motion.div>
 
