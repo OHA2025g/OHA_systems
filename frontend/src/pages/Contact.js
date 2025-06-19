@@ -49,8 +49,6 @@ const Contact = () => {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const [contactInfo, setContactInfo] = useState([]);
-
   const services = [
     'Agentic AI Solutions',
     'IT Consulting',
