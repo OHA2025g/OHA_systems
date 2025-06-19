@@ -230,10 +230,10 @@ const CaseStudies = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our Success <span className="text-gradient">Framework</span>
+              {pageContent.frameworkTitle || 'Our Success'} <span className="text-gradient">Framework</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              The proven methodology behind every successful transformation.
+              {pageContent.frameworkSubtitle || 'The proven methodology behind every successful transformation.'}
             </p>
           </motion.div>
 
