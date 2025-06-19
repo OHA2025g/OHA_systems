@@ -221,6 +221,42 @@ export const initializeContentData = () => {
     };
     localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pagesData));
   }
+
+  // Initialize services data if not exists
+  if (!localStorage.getItem(SERVICES_STORAGE_KEY)) {
+    const servicesData = getDefaultServices();
+    localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesData));
+  }
+
+  // Initialize values data if not exists
+  if (!localStorage.getItem(VALUES_STORAGE_KEY)) {
+    const valuesData = getDefaultValues();
+    localStorage.setItem(VALUES_STORAGE_KEY, JSON.stringify(valuesData));
+  }
+
+  // Initialize team data if not exists
+  if (!localStorage.getItem(TEAM_STORAGE_KEY)) {
+    const teamData = getDefaultTeam();
+    localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(teamData));
+  }
+
+  // Initialize journey data if not exists
+  if (!localStorage.getItem(JOURNEY_STORAGE_KEY)) {
+    const journeyData = getDefaultJourney();
+    localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(journeyData));
+  }
+
+  // Initialize case studies data if not exists
+  if (!localStorage.getItem(CASE_STUDIES_STORAGE_KEY)) {
+    const caseStudiesData = getDefaultCaseStudies();
+    localStorage.setItem(CASE_STUDIES_STORAGE_KEY, JSON.stringify(caseStudiesData));
+  }
+
+  // Initialize blog posts data if not exists
+  if (!localStorage.getItem(BLOG_POSTS_STORAGE_KEY)) {
+    const blogPostsData = getDefaultBlogPosts();
+    localStorage.setItem(BLOG_POSTS_STORAGE_KEY, JSON.stringify(blogPostsData));
+  }
 };
 
 // Initialize on import
