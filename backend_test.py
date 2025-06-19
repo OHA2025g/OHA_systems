@@ -110,6 +110,42 @@ def test_cors_configuration():
         print(f"❌ CORS Configuration Test: FAILED - {str(e)}")
         return False
 
+def test_mongodb_connection():
+    """Test that the MongoDB connection is working properly"""
+    print("\n=== Testing MongoDB Connection ===")
+    try:
+        # First, clear any existing status checks to ensure a clean test
+        unique_client_name = f"mongodb_test_{int(time.time())}"
+        
+        # Create a new status check
+        post_data = {"client_name": unique_client_name}
+        post_response = requests.post(f"{API_URL}/status", json=post_data)
+        assert post_response.status_code == 200, f"Failed to create status check: {post_response.status_code}"
+        
+        # Get the ID of the created status check
+        created_id = post_response.json()["id"]
+        print(f"Created status check with ID: {created_id}")
+        
+        # Retrieve all status checks and verify our new one is there
+        get_response = requests.get(f"{API_URL}/status")
+        assert get_response.status_code == 200, f"Failed to retrieve status checks: {get_response.status_code}"
+        
+        # Find our status check in the response
+        found = False
+        for status in get_response.json():
+            if status["id"] == created_id:
+                found = True
+                assert status["client_name"] == unique_client_name, f"Client name mismatch: {status['client_name']} != {unique_client_name}"
+                break
+        
+        assert found, f"Could not find created status check with ID {created_id}"
+        
+        print("✅ MongoDB Connection: PASSED")
+        return True
+    except Exception as e:
+        print(f"❌ MongoDB Connection Test: FAILED - {str(e)}")
+        return False
+
 def run_all_tests():
     """Run all tests and return overall result"""
     print("\n=== OHA System Backend API Tests ===")
@@ -119,15 +155,17 @@ def run_all_tests():
     health_result = test_api_health()
     status_result = test_status_endpoints()
     cors_result = test_cors_configuration()
+    mongodb_result = test_mongodb_connection()
     
     # Print summary
     print("\n=== Test Summary ===")
     print(f"API Health Check: {'✅ PASSED' if health_result else '❌ FAILED'}")
     print(f"Status Endpoints: {'✅ PASSED' if status_result else '❌ FAILED'}")
     print(f"CORS Configuration: {'✅ PASSED' if cors_result else '❌ FAILED'}")
+    print(f"MongoDB Connection: {'✅ PASSED' if mongodb_result else '❌ FAILED'}")
     
     # Overall result
-    overall_result = all([health_result, status_result, cors_result])
+    overall_result = all([health_result, status_result, cors_result, mongodb_result])
     print(f"\nOverall Result: {'✅ PASSED' if overall_result else '❌ FAILED'}")
     
     return overall_result
