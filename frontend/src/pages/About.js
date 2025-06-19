@@ -101,16 +101,13 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-                Our <span className="text-gradient">Mission</span>
+                {pageContent.missionTitle || 'Our'} <span className="text-gradient">Mission</span>
               </h2>
               <p className="text-xl text-gray-600 leading-relaxed mb-8">
-                To democratize access to cutting-edge AI technology and strategic consulting, 
-                enabling small businesses and startups to compete and thrive in the digital economy.
+                {pageContent.mission || 'To democratize access to cutting-edge AI technology and strategic consulting, enabling small businesses and startups to compete and thrive in the digital economy.'}
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
-                We believe that every business, regardless of size, deserves access to the same 
-                transformative technologies that drive success for industry giants. Our mission 
-                is to level the playing field through innovative AI solutions and strategic guidance.
+                {pageContent.missionDescription || 'We believe that every business, regardless of size, deserves access to the same transformative technologies that drive success for industry giants. Our mission is to level the playing field through innovative AI solutions and strategic guidance.'}
               </p>
             </motion.div>
             
