@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Shield, Target, ArrowRight, Check, Zap, Users, TrendingUp } from 'lucide-react';
+import { getPageContent } from '../utils/contentManager';
 
 const Services = () => {
+  const [pageContent, setPageContent] = useState({});
+
+  useEffect(() => {
+    const content = getPageContent('services');
+    setPageContent(content);
+  }, []);
   const services = [
     {
       icon: Brain,
