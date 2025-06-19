@@ -8,55 +8,6 @@ export const JOURNEY_STORAGE_KEY = 'oha_journey_data';
 export const CASE_STUDIES_STORAGE_KEY = 'oha_case_studies_data';
 export const BLOG_POSTS_STORAGE_KEY = 'oha_blog_posts_data';
 
-// Default data functions - MUST be defined before they are used
-const getDefaultServices = () => [
-  {
-    id: '1',
-    icon: 'Brain',
-    title: 'Agentic AI Solutions',
-    description: 'Implement autonomous AI agents that revolutionize your business processes.',
-    features: [
-      'Custom AI Agent Development',
-      'Process Automation',
-      'Intelligent Decision Making',
-      'Real-time Analytics',
-      '24/7 AI Support Systems'
-    ],
-    price: 'Starting at $15,000',
-    popular: true
-  },
-  {
-    id: '2',
-    icon: 'Shield',
-    title: 'IT Consulting',
-    description: 'Comprehensive technology strategy and infrastructure modernization.',
-    features: [
-      'Technology Assessment',
-      'Infrastructure Planning',
-      'Security Implementation',
-      'Cloud Migration',
-      'System Integration'
-    ],
-    price: 'Starting at $5,000',
-    popular: false
-  },
-  {
-    id: '3',
-    icon: 'Target',
-    title: 'Business Strategy',
-    description: 'Data-driven strategic planning for accelerated growth and efficiency.',
-    features: [
-      'Strategic Planning',
-      'Market Analysis',
-      'Performance Optimization',
-      'Growth Strategy',
-      'ROI Maximization'
-    ],
-    price: 'Starting at $8,000',
-    popular: false
-  }
-];
-
 const getDefaultValues = () => [
   {
     id: '1',
