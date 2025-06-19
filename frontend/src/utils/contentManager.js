@@ -1,6 +1,12 @@
 // Frontend content management utilities
 export const PAGES_STORAGE_KEY = 'oha_pages_data';
 export const CONTACT_STORAGE_KEY = 'oha_contact_data';
+export const SERVICES_STORAGE_KEY = 'oha_services_data';
+export const VALUES_STORAGE_KEY = 'oha_values_data';
+export const TEAM_STORAGE_KEY = 'oha_team_data';
+export const JOURNEY_STORAGE_KEY = 'oha_journey_data';
+export const CASE_STUDIES_STORAGE_KEY = 'oha_case_studies_data';
+export const BLOG_POSTS_STORAGE_KEY = 'oha_blog_posts_data';
 
 // Get page content from localStorage
 export const getPageContent = (page) => {
