@@ -24,7 +24,7 @@ const Blog = () => {
     featured: true
   };
 
-  const blogPosts = [
+  const sampleBlogPosts = [
     {
       title: 'Small Business Digital Transformation: A Step-by-Step Guide',
       excerpt: 'Learn how small businesses can successfully navigate digital transformation without overwhelming their resources or disrupting operations.',
