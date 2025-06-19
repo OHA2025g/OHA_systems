@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
+import { getPageContent } from '../utils/contentManager';
 
 const Contact = () => {
+  const [pageContent, setPageContent] = useState({});
+
+  useEffect(() => {
+    const content = getPageContent('contact');
+    setPageContent(content);
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
