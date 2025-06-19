@@ -167,7 +167,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {team.map((member, index) => (
               <motion.div
-                key={index}
+                key={member.id || index}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.8 }}
@@ -175,12 +175,12 @@ const About = () => {
                 className="bg-white p-8 rounded-2xl shadow-premium hover:shadow-glow transition-all duration-300 text-center"
               >
                 <img
-                  src={member.image}
+                  src={member.image || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face'}
                   alt={member.name}
-                  className="w-32 h-32 rounded-full mx-auto mb-6 object-cover"
+                  className="w-24 h-24 rounded-full object-cover mx-auto mb-6 border-4 border-blue-100"
                 />
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{member.name}</h3>
-                <p className="text-blue-800 font-semibold mb-4">{member.role}</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{member.name}</h3>
+                <p className="text-blue-600 font-semibold mb-4">{member.role}</p>
                 <p className="text-gray-600 leading-relaxed">{member.bio}</p>
               </motion.div>
             ))}
