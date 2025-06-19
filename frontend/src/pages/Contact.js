@@ -6,9 +6,42 @@ import { getPageContent } from '../utils/contentManager';
 const Contact = () => {
   const [pageContent, setPageContent] = useState({});
 
+  const [contactInfo, setContactInfo] = useState([]);
+
   useEffect(() => {
     const content = getPageContent('contact');
     setPageContent(content);
+    
+    // Get dynamic contact info
+    const { getContactInfo } = require('../utils/contentManager');
+    const dynamicContactInfo = getContactInfo();
+    
+    setContactInfo([
+      {
+        icon: Mail,
+        title: 'Email Us',
+        details: dynamicContactInfo.email || 'contact@ohasystem.com',
+        subtitle: 'We respond within 24 hours'
+      },
+      {
+        icon: Phone,
+        title: 'Call Us',
+        details: dynamicContactInfo.phone || '+1 (555) 123-4567',
+        subtitle: dynamicContactInfo.businessHours || 'Mon-Fri, 9AM-6PM PST'
+      },
+      {
+        icon: MapPin,
+        title: 'Visit Us',
+        details: dynamicContactInfo.address || 'San Francisco, CA',
+        subtitle: 'Schedule an appointment'
+      },
+      {
+        icon: Clock,
+        title: 'Business Hours',
+        details: dynamicContactInfo.businessHours || 'Mon-Fri: 9AM-6PM PST',
+        subtitle: 'Weekend consultations available'
+      }
+    ]);
   }, []);
   const [formData, setFormData] = useState({
     name: '',
