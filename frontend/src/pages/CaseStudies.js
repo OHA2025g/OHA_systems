@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, Users, Zap, ArrowRight, ExternalLink } from 'lucide-react';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent, getCaseStudies } from '../utils/contentManager';
 
 const CaseStudies = () => {
   const [pageContent, setPageContent] = useState({});
+  const [caseStudies, setCaseStudies] = useState([]);
 
   useEffect(() => {
     const content = getPageContent('caseStudies');
     setPageContent(content);
+    const caseStudiesData = getCaseStudies();
+    setCaseStudies(caseStudiesData);
   }, []);
   const caseStudies = [
     {
