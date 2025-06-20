@@ -697,18 +697,18 @@ const getDefaultPageContent = (page) => {
       ctaButtonText: 'Get Free Basic Consultation'
     },
     blog: {
-      title: 'OHA System',
+      title: 'OHA System Blog',
       subtitle: 'Insights, strategies, and best practices for leveraging AI and technology to transform your business operations and drive growth.',
-      featuredTitle: 'Featured',
+      featuredTitle: 'Featured Article',
       newsletterTitle: 'Stay Updated with Our Latest Insights',
       newsletterSubtitle: 'Get exclusive content, industry insights, and practical tips delivered directly to your inbox.',
       newsletterButtonText: 'Subscribe',
       newsletterDisclaimer: 'No spam, unsubscribe at any time. We respect your privacy.'
     },
     contact: {
-      title: 'Contact',
+      title: 'Contact Us',
       subtitle: 'Ready to transform your business? Let\'s start the conversation about how our AI solutions can drive your success.',
-      contactTitle: 'Get in',
+      contactTitle: 'Get in Touch',
       contactSubtitle: 'Multiple ways to reach us - choose what works best for you.',
       formTitle: 'Get Your Free Basic Consultation',
       formSubtitle: 'Fill out the form below and we\'ll get back to you within 24 hours to discuss how we can help transform your business.',
