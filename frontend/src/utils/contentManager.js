@@ -655,11 +655,11 @@ const getDefaultPageContent = (page) => {
       ctaButtonText: 'Start Your Free Consultation'
     },
     services: {
-      title: 'Our',
+      title: 'Our Services',
       subtitle: 'Comprehensive solutions designed to transform your business through innovative technology and strategic consulting.',
-      processTitle: 'Our',
+      processTitle: 'Our Process',
       processSubtitle: 'A proven methodology that ensures successful outcomes for every project.',
-      additionalTitle: 'Additional',
+      additionalTitle: 'Additional Services',
       additionalSubtitle: 'Complementary services to maximize your success and ensure comprehensive support.',
       ctaTitle: 'Ready to Get Started?',
       ctaSubtitle: 'Let\'s discuss how our services can transform your business and drive unprecedented growth.',
