@@ -157,7 +157,7 @@ const About = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              {pageContent.teamTitle || 'Meet Our'} <span className="text-gradient">Team</span>
+              {pageContent.teamTitle || 'Meet Our Team'}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               {pageContent.teamSubtitle || 'Experienced professionals passionate about leveraging technology to drive business success.'}
