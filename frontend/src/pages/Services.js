@@ -87,10 +87,7 @@ const Services = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              {pageContent.title && pageContent.title.includes('Services') 
-                ? pageContent.title 
-                : `${pageContent.title || 'Our'} Services`
-              }
+              {pageContent.title || 'Our Services'}
             </h1>
             <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               {pageContent.subtitle || 'Comprehensive solutions designed to transform your business through innovative technology and strategic consulting.'}
