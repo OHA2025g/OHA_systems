@@ -42,7 +42,7 @@ const CaseStudies = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              {pageContent.title || 'Case'} <span className="text-indigo-200">Studies</span>
+              {pageContent.title || 'Case Studies'}
             </h1>
             <p className="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed text-indigo-100">
               {pageContent.subtitle || 'Real success stories showcasing how our AI solutions and strategic consulting have transformed businesses across industries.'}
