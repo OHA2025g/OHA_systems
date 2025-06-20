@@ -69,7 +69,7 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-                {pageContent.missionTitle || 'Our'} <span className="text-gradient">Mission</span>
+                {pageContent.missionTitle || 'Our Mission'}
               </h2>
               <p className="text-xl text-gray-600 leading-relaxed mb-8">
                 {pageContent.mission || 'To democratize access to cutting-edge AI technology and strategic consulting, enabling small businesses and startups to compete and thrive in the digital economy.'}
