@@ -684,13 +684,13 @@ const getDefaultPageContent = (page) => {
       ctaButtonText: 'Get Free Basic Consultation'
     },
     caseStudies: {
-      title: 'Case',
+      title: 'Case Studies',
       subtitle: 'Real success stories showcasing how our AI solutions and strategic consulting have transformed businesses across industries.',
-      impactTitle: 'Industry',
+      impactTitle: 'Industry Impact',
       impactSubtitle: 'Our proven track record across diverse industries demonstrates the versatility and effectiveness of our solutions.',
-      storiesTitle: 'Success',
+      storiesTitle: 'Success Stories',
       storiesSubtitle: 'Discover how we\'ve helped businesses achieve remarkable transformations and measurable results.',
-      frameworkTitle: 'Our Success',
+      frameworkTitle: 'Our Success Framework',
       frameworkSubtitle: 'The proven methodology behind every successful transformation.',
       ctaTitle: 'Ready to Write Your Success Story?',
       ctaSubtitle: 'Join the ranks of businesses that have achieved extraordinary results with our solutions.',
