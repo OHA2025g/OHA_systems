@@ -218,7 +218,7 @@ const Services = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              {pageContent.additionalTitle || 'Additional'} <span className="text-gradient">Services</span>
+              {pageContent.additionalTitle || 'Additional Services'}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               {pageContent.additionalSubtitle || 'Complementary services to maximize your success and ensure comprehensive support.'}
