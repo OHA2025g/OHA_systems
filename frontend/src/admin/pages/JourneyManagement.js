@@ -18,7 +18,9 @@ const JourneyManagement = () => {
   const [showAddForm, setShowAddForm] = useState(false);
   const [formData, setFormData] = useState({
     year: '',
-    event: ''
+    event: '',
+    description: '',
+    achievement: ''
   });
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
