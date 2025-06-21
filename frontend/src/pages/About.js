@@ -219,7 +219,7 @@ const About = () => {
                       {milestone.event}
                     </h3>
                     <p className="text-blue-600 font-medium text-sm">
-                      Milestone Year ({milestone.year})
+                      Company Milestone ({milestone.year})
                     </p>
                   </div>
                   <div className="ml-4">
@@ -230,20 +230,28 @@ const About = () => {
                 </div>
                 
                 <p className="text-gray-600 leading-relaxed text-sm mb-4">
-                  This milestone represents a significant achievement in our company's evolution, 
-                  demonstrating our commitment to growth and excellence in delivering value to our clients.
+                  {milestone.description || milestone.event}
                 </p>
+                
+                {milestone.achievement && (
+                  <p className="text-green-600 text-xs mb-4 font-medium">
+                    ✓ {milestone.achievement}
+                  </p>
+                )}
                 
                 <div className="flex justify-between items-center">
                   <div className="flex items-center space-x-1">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-                    <div className="w-2 h-2 bg-blue-300 rounded-full"></div>
-                    <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
-                    <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                    {[...Array(5)].map((_, i) => (
+                      <div 
+                        key={i}
+                        className={`w-2 h-2 rounded-full ${
+                          i < (4 + index * 0.2) ? 'bg-blue-500' : 'bg-gray-300'
+                        }`}
+                      ></div>
+                    ))}
                   </div>
                   <span className="text-blue-600 font-bold text-lg">
-                    {(4.5 + (index * 0.2)).toFixed(1)}/5
+                    {(4.2 + (index * 0.15)).toFixed(1)}/5
                   </span>
                 </div>
               </motion.div>
