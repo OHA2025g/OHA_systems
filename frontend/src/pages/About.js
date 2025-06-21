@@ -204,29 +204,50 @@ const About = () => {
             </p>
           </motion.div>
 
-          <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-blue-200"></div>
-            
-            <div className="space-y-12">
-              {milestones.map((milestone, index) => (
-                <motion.div
-                  key={milestone.id || index}
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.2, duration: 0.8 }}
-                  className="relative flex items-start space-x-8"
-                >
-                  <div className="flex-shrink-0 w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm relative z-10">
-                    {milestone.year}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {milestones.map((milestone, index) => (
+              <motion.div
+                key={milestone.id || index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                className="bg-white rounded-xl p-6 shadow-premium hover:shadow-glow transition-all duration-300"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">
+                      {milestone.event}
+                    </h3>
+                    <p className="text-blue-600 font-medium text-sm">
+                      Milestone Year ({milestone.year})
+                    </p>
                   </div>
-                  
-                  <div className="flex-1 bg-white p-6 rounded-2xl shadow-premium">
-                    <div className="absolute top-8 left-0 w-0 h-0 border-t-8 border-b-8 border-r-8 border-transparent border-r-white transform -translate-x-2"></div>
-                    <p className="text-gray-700 leading-relaxed">{milestone.event}</p>
+                  <div className="ml-4">
+                    <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                      {milestone.year}
+                    </span>
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+                
+                <p className="text-gray-600 leading-relaxed text-sm mb-4">
+                  This milestone represents a significant achievement in our company's evolution, 
+                  demonstrating our commitment to growth and excellence in delivering value to our clients.
+                </p>
+                
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center space-x-1">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                    <div className="w-2 h-2 bg-blue-300 rounded-full"></div>
+                    <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                    <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                  </div>
+                  <span className="text-blue-600 font-bold text-lg">
+                    {(4.5 + (index * 0.2)).toFixed(1)}/5
+                  </span>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
