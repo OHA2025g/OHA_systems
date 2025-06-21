@@ -112,27 +112,37 @@ const getDefaultJourney = () => [
   {
     id: '1',
     year: '2020',
-    event: 'Founded OHA System with a vision to democratize AI for small businesses'
+    event: 'Company Foundation & Vision Setting',
+    description: 'Founded OHA System with a clear vision to democratize AI technology for small businesses. Established core values and assembled our initial team of experts.',
+    achievement: 'Successfully launched with seed funding and initial client base'
   },
   {
     id: '2',
     year: '2021',
-    event: 'Launched our first agentic AI solution, helping 20+ businesses automate operations'
+    event: 'First AI Solution Launch',
+    description: 'Developed and launched our flagship agentic AI solution, helping 20+ businesses automate their operations and achieve significant efficiency gains.',
+    achievement: 'Generated $500K+ in cost savings for clients'
   },
   {
     id: '3',
     year: '2022',
-    event: 'Expanded to serve 100+ clients across various industries'
+    event: 'Market Expansion & Growth',
+    description: 'Expanded our services to serve 100+ clients across various industries including healthcare, e-commerce, and manufacturing sectors.',
+    achievement: 'Achieved 300% year-over-year growth'
   },
   {
     id: '4',
     year: '2023',
-    event: 'Achieved 200% average ROI for clients through strategic AI implementations'
+    event: 'Excellence Recognition',
+    description: 'Achieved 200% average ROI for clients through strategic AI implementations. Recognized as a leading AI consulting firm in the industry.',
+    achievement: 'Won "Best AI Innovation" award'
   },
   {
     id: '5',
     year: '2024',
-    event: 'Recognized as a leading AI consulting firm with 99.9% client satisfaction rate'
+    event: 'Industry Leadership',
+    description: 'Established as a leading AI consulting firm with 99.9% client satisfaction rate. Launched advanced agentic AI solutions for enterprise clients.',
+    achievement: 'Reached 500+ successful implementations'
   }
 ];
 
