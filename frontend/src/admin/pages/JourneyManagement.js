@@ -41,7 +41,9 @@ const JourneyManagement = () => {
     setEditingMilestone(null);
     setFormData({
       year: new Date().getFullYear().toString(),
-      event: ''
+      event: '',
+      description: '',
+      achievement: ''
     });
   };
 
