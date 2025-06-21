@@ -61,7 +61,7 @@ const JourneyManagement = () => {
   const handleSave = () => {
     try {
       if (!formData.year.trim() || !formData.event.trim()) {
-        setError('Year and event are required');
+        setError('Year and event title are required');
         return;
       }
 
