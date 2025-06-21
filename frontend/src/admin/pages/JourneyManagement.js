@@ -52,7 +52,9 @@ const JourneyManagement = () => {
     setShowAddForm(true);
     setFormData({
       year: milestone.year,
-      event: milestone.event
+      event: milestone.event,
+      description: milestone.description || '',
+      achievement: milestone.achievement || ''
     });
   };
 
