@@ -309,7 +309,13 @@ const JourneyManagement = () => {
                           <Calendar className="w-4 h-4 text-blue-600" />
                           <span className="text-lg font-semibold text-blue-600">{milestone.year}</span>
                         </div>
-                        <p className="text-gray-700 leading-relaxed">{milestone.event}</p>
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">{milestone.event}</h3>
+                        {milestone.description && (
+                          <p className="text-gray-700 leading-relaxed mb-2">{milestone.description}</p>
+                        )}
+                        {milestone.achievement && (
+                          <p className="text-green-600 text-sm font-medium">✓ {milestone.achievement}</p>
+                        )}
                       </div>
                       
                       <div className="flex items-center space-x-2 ml-4">
