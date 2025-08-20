@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Shield, Target, ArrowRight, Check, Zap, Users, TrendingUp } from 'lucide-react';
-import { getPageContent, getServices } from '../utils/contentManager';
+import { getPageContent, getServices } from '../utils/apiContentManager';
 
 const Services = () => {
   const [pageContent, setPageContent] = useState({});
