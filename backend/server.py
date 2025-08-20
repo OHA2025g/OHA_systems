@@ -306,7 +306,7 @@ def update_page_content(page_name: str, content: Dict[str, Any]):
 def get_services():
     services = list(db.services.find())
     for service in services:
-        service['id'] = str(service.pop('_id'))
+        service.pop('_id', None)  # Remove MongoDB _id
     return services
 
 @app.post("/api/services")
