@@ -8,10 +8,17 @@ const CaseStudies = () => {
   const [caseStudies, setCaseStudies] = useState([]);
 
   useEffect(() => {
-    const content = getPageContent('caseStudies');
-    setPageContent(content);
-    const caseStudiesData = getCaseStudies();
-    setCaseStudies(caseStudiesData);
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('caseStudies');
+        setPageContent(content);
+        const caseStudiesData = await getCaseStudies();
+        setCaseStudies(caseStudiesData);
+      } catch (error) {
+        console.error('Error loading case studies page data:', error);
+      }
+    };
+    loadData();
   }, []);
   const industryStats = [
     { industry: 'Technology', projects: '25+', avgROI: '280%' },
