@@ -277,15 +277,16 @@ def post_status(data: dict):
         "client_name": data.get("client_name", "unknown"),
         "status": "active"
     })
-    result = db.status_logs.insert_one(status_entry)
-    return {"id": str(result.inserted_id), "status": "recorded"}
+    db.status_logs.insert_one(status_entry)
+    status_entry.pop('_id', None)
+    return status_entry
 
 # Page Content CRUD
 @app.get("/api/pages/{page_name}")
 def get_page_content(page_name: str):
     page = db.pages.find_one({"page": page_name})
     if page:
-        page['_id'] = str(page['_id'])
+        page.pop('_id', None)
         return page
     return {"page": page_name, "content": {}}
 
@@ -340,21 +341,22 @@ def delete_service(service_id: str):
 def get_values():
     values = list(db.values.find())
     for value in values:
-        value['id'] = str(value.pop('_id'))
+        value.pop('_id', None)
     return values
 
 @app.post("/api/values")
 def create_value(value: Value):
     value_dict = value.dict()
-    result = db.values.insert_one(add_metadata(value_dict))
-    value_dict['id'] = str(result.inserted_id)
+    value_dict = add_metadata(value_dict)
+    db.values.insert_one(value_dict)
+    value_dict.pop('_id', None)
     return value_dict
 
 @app.put("/api/values/{value_id}")
 def update_value(value_id: str, value: Value):
     value_dict = value.dict()
     result = db.values.update_one(
-        {"_id": value_id} if len(value_id) == 24 else {"id": value_id},
+        {"id": value_id},
         {"$set": update_metadata(value_dict)}
     )
     if result.matched_count == 0:
@@ -363,9 +365,7 @@ def update_value(value_id: str, value: Value):
 
 @app.delete("/api/values/{value_id}")
 def delete_value(value_id: str):
-    result = db.values.delete_one(
-        {"_id": value_id} if len(value_id) == 24 else {"id": value_id}
-    )
+    result = db.values.delete_one({"id": value_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Value not found")
     return {"success": True}
@@ -375,21 +375,22 @@ def delete_value(value_id: str):
 def get_team():
     team = list(db.team.find())
     for member in team:
-        member['id'] = str(member.pop('_id'))
+        member.pop('_id', None)
     return team
 
 @app.post("/api/team")
 def create_team_member(member: TeamMember):
     member_dict = member.dict()
-    result = db.team.insert_one(add_metadata(member_dict))
-    member_dict['id'] = str(result.inserted_id)
+    member_dict = add_metadata(member_dict)
+    db.team.insert_one(member_dict)
+    member_dict.pop('_id', None)
     return member_dict
 
 @app.put("/api/team/{member_id}")
 def update_team_member(member_id: str, member: TeamMember):
     member_dict = member.dict()
     result = db.team.update_one(
-        {"_id": member_id} if len(member_id) == 24 else {"id": member_id},
+        {"id": member_id},
         {"$set": update_metadata(member_dict)}
     )
     if result.matched_count == 0:
@@ -398,9 +399,7 @@ def update_team_member(member_id: str, member: TeamMember):
 
 @app.delete("/api/team/{member_id}")
 def delete_team_member(member_id: str):
-    result = db.team.delete_one(
-        {"_id": member_id} if len(member_id) == 24 else {"id": member_id}
-    )
+    result = db.team.delete_one({"id": member_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Team member not found")
     return {"success": True}
@@ -410,21 +409,22 @@ def delete_team_member(member_id: str):
 def get_journey():
     journey = list(db.journey.find().sort("year", -1))
     for milestone in journey:
-        milestone['id'] = str(milestone.pop('_id'))
+        milestone.pop('_id', None)
     return journey
 
 @app.post("/api/journey")
 def create_milestone(milestone: JourneyMilestone):
     milestone_dict = milestone.dict()
-    result = db.journey.insert_one(add_metadata(milestone_dict))
-    milestone_dict['id'] = str(result.inserted_id)
+    milestone_dict = add_metadata(milestone_dict)
+    db.journey.insert_one(milestone_dict)
+    milestone_dict.pop('_id', None)
     return milestone_dict
 
 @app.put("/api/journey/{milestone_id}")
 def update_milestone(milestone_id: str, milestone: JourneyMilestone):
     milestone_dict = milestone.dict()
     result = db.journey.update_one(
-        {"_id": milestone_id} if len(milestone_id) == 24 else {"id": milestone_id},
+        {"id": milestone_id},
         {"$set": update_metadata(milestone_dict)}
     )
     if result.matched_count == 0:
@@ -433,9 +433,7 @@ def update_milestone(milestone_id: str, milestone: JourneyMilestone):
 
 @app.delete("/api/journey/{milestone_id}")
 def delete_milestone(milestone_id: str):
-    result = db.journey.delete_one(
-        {"_id": milestone_id} if len(milestone_id) == 24 else {"id": milestone_id}
-    )
+    result = db.journey.delete_one({"id": milestone_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Milestone not found")
     return {"success": True}
@@ -445,21 +443,22 @@ def delete_milestone(milestone_id: str):
 def get_case_studies():
     case_studies = list(db.case_studies.find())
     for study in case_studies:
-        study['id'] = str(study.pop('_id'))
+        study.pop('_id', None)
     return case_studies
 
 @app.post("/api/case-studies")
 def create_case_study(study: CaseStudy):
     study_dict = study.dict()
-    result = db.case_studies.insert_one(add_metadata(study_dict))
-    study_dict['id'] = str(result.inserted_id)
+    study_dict = add_metadata(study_dict)
+    db.case_studies.insert_one(study_dict)
+    study_dict.pop('_id', None)
     return study_dict
 
 @app.put("/api/case-studies/{study_id}")
 def update_case_study(study_id: str, study: CaseStudy):
     study_dict = study.dict()
     result = db.case_studies.update_one(
-        {"_id": study_id} if len(study_id) == 24 else {"id": study_id},
+        {"id": study_id},
         {"$set": update_metadata(study_dict)}
     )
     if result.matched_count == 0:
@@ -468,9 +467,7 @@ def update_case_study(study_id: str, study: CaseStudy):
 
 @app.delete("/api/case-studies/{study_id}")
 def delete_case_study(study_id: str):
-    result = db.case_studies.delete_one(
-        {"_id": study_id} if len(study_id) == 24 else {"id": study_id}
-    )
+    result = db.case_studies.delete_one({"id": study_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Case study not found")
     return {"success": True}
@@ -480,21 +477,22 @@ def delete_case_study(study_id: str):
 def get_blog_posts():
     posts = list(db.blog.find().sort("date", -1))
     for post in posts:
-        post['id'] = str(post.pop('_id'))
+        post.pop('_id', None)
     return posts
 
 @app.post("/api/blog")
 def create_blog_post(post: BlogPost):
     post_dict = post.dict()
-    result = db.blog.insert_one(add_metadata(post_dict))
-    post_dict['id'] = str(result.inserted_id)
+    post_dict = add_metadata(post_dict)
+    db.blog.insert_one(post_dict)
+    post_dict.pop('_id', None)
     return post_dict
 
 @app.put("/api/blog/{post_id}")
 def update_blog_post(post_id: str, post: BlogPost):
     post_dict = post.dict()
     result = db.blog.update_one(
-        {"_id": post_id} if len(post_id) == 24 else {"id": post_id},
+        {"id": post_id},
         {"$set": update_metadata(post_dict)}
     )
     if result.matched_count == 0:
@@ -503,9 +501,7 @@ def update_blog_post(post_id: str, post: BlogPost):
 
 @app.delete("/api/blog/{post_id}")
 def delete_blog_post(post_id: str):
-    result = db.blog.delete_one(
-        {"_id": post_id} if len(post_id) == 24 else {"id": post_id}
-    )
+    result = db.blog.delete_one({"id": post_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Blog post not found")
     return {"success": True}
@@ -515,7 +511,7 @@ def delete_blog_post(post_id: str):
 def get_contact_info():
     contact = db.contact.find_one()
     if contact:
-        contact['id'] = str(contact.pop('_id'))
+        contact.pop('_id', None)
         return contact
     return {}
 
@@ -544,7 +540,7 @@ def get_database_overview():
         sample = list(collection.find().limit(3))
         
         for doc in sample:
-            doc['_id'] = str(doc['_id'])
+            doc.pop('_id', None)
             
         overview[collection_name] = {
             "count": count,
@@ -560,7 +556,7 @@ def get_collection_data(collection: str, limit: int = 100):
     
     data = list(db[collection].find().limit(limit))
     for doc in data:
-        doc['_id'] = str(doc['_id'])
+        doc.pop('_id', None)
     
     return {"collection": collection, "data": data, "count": len(data)}
 
