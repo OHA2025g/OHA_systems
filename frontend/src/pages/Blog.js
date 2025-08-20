@@ -8,10 +8,17 @@ const Blog = () => {
   const [blogPosts, setBlogPosts] = useState([]);
 
   useEffect(() => {
-    const content = getPageContent('blog');
-    setPageContent(content);
-    const blogData = getBlogPosts();
-    setBlogPosts(blogData);
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('blog');
+        setPageContent(content);
+        const blogData = await getBlogPosts();
+        setBlogPosts(blogData);
+      } catch (error) {
+        console.error('Error loading blog page data:', error);
+      }
+    };
+    loadData();
   }, []);
   const featuredPost = {
     title: 'The Future of Agentic AI: Transforming Business Operations in 2024',
