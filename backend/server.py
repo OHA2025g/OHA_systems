@@ -330,9 +330,7 @@ def update_service(service_id: str, service: Service):
 
 @app.delete("/api/services/{service_id}")
 def delete_service(service_id: str):
-    result = db.services.delete_one(
-        {"_id": service_id} if len(service_id) == 24 else {"id": service_id}
-    )
+    result = db.services.delete_one({"id": service_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Service not found")
     return {"success": True}
