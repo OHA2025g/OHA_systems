@@ -98,7 +98,7 @@ const BlogManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.title.trim() || !formData.excerpt.trim() || !formData.author.trim()) {
         setError('Title, excerpt, and author are required');
@@ -106,22 +106,14 @@ const BlogManagement = () => {
       }
 
       if (editingPost) {
-        const result = updateBlogPost(editingPost, formData);
-        if (result) {
-          setSuccess('Blog post updated successfully');
-        } else {
-          setError('Failed to update blog post');
-        }
+        await updateBlogPost(editingPost, formData);
+        setSuccess('Blog post updated successfully');
       } else {
-        const result = addBlogPost(formData);
-        if (result) {
-          setSuccess('Blog post added successfully');
-        } else {
-          setError('Failed to add blog post');
-        }
+        await addBlogPost(formData);
+        setSuccess('Blog post added successfully');
       }
 
-      loadBlogPosts();
+      await loadBlogPosts();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
