@@ -46,9 +46,15 @@ const ServicesManagement = () => {
     loadServices();
   }, []);
 
-  const loadServices = () => {
-    const servicesData = getServices();
-    setServices(servicesData);
+  const loadServices = async () => {
+    try {
+      const servicesData = await getServices();
+      setServices(servicesData);
+    } catch (error) {
+      console.error('Error loading services:', error);
+      setError('Failed to load services');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
