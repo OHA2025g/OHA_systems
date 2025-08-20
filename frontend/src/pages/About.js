@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Award, Target, Heart, ArrowRight } from 'lucide-react';
-import { getPageContent, getValues, getTeamMembers, getJourneyMilestones } from '../utils/contentManager';
+import { getPageContent, getValues, getTeamMembers, getJourneyMilestones } from '../utils/apiContentManager';
 
 const About = () => {
   const [pageContent, setPageContent] = useState({});
