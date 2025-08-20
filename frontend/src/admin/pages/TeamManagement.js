@@ -30,9 +30,15 @@ const TeamManagement = () => {
     loadTeamMembers();
   }, []);
 
-  const loadTeamMembers = () => {
-    const teamData = getTeamMembers();
-    setTeamMembers(teamData);
+  const loadTeamMembers = async () => {
+    try {
+      const teamData = await getTeamMembers();
+      setTeamMembers(teamData);
+    } catch (error) {
+      console.error('Error loading team members:', error);
+      setError('Failed to load team members');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
