@@ -29,11 +29,17 @@ const JourneyManagement = () => {
     loadMilestones();
   }, []);
 
-  const loadMilestones = () => {
-    const journeyData = getJourneyMilestones();
-    // Sort by year (descending)
-    const sortedData = journeyData.sort((a, b) => parseInt(b.year) - parseInt(a.year));
-    setMilestones(sortedData);
+  const loadMilestones = async () => {
+    try {
+      const journeyData = await getJourneyMilestones();
+      // Sort by year (descending)
+      const sortedData = journeyData.sort((a, b) => parseInt(b.year) - parseInt(a.year));
+      setMilestones(sortedData);
+    } catch (error) {
+      console.error('Error loading milestones:', error);
+      setError('Failed to load milestones');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
