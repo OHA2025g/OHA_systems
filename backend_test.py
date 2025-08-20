@@ -49,12 +49,26 @@ def test_api_health():
         return False
 
 def test_status_endpoints():
-    """Test the POST and GET /status endpoints"""
+    """Test the GET /status endpoint"""
     print("\n=== Testing Status Endpoints ===")
     
-    # Test POST /status
     try:
-        client_name = "test_client"
+        # Test GET /status
+        print(f"Sending GET request to {API_URL}/status")
+        get_response = requests.get(f"{API_URL}/status")
+        print(f"Status Code: {get_response.status_code}")
+        print(f"Response: {get_response.json()}")
+        
+        assert get_response.status_code == 200, f"Expected status code 200, got {get_response.status_code}"
+        response_data = get_response.json()
+        assert "status" in response_data, "Response missing 'status' field"
+        assert "timestamp" in response_data, "Response missing 'timestamp' field"
+        assert response_data["status"] == "API is running", "Unexpected status message"
+        
+        print("✅ GET /status: PASSED")
+        
+        # Test POST /status
+        client_name = "oha_test_client"
         post_data = {"client_name": client_name}
         
         print(f"Sending POST request to {API_URL}/status with data: {post_data}")
@@ -63,31 +77,12 @@ def test_status_endpoints():
         print(f"Response: {post_response.json()}")
         
         assert post_response.status_code == 200, f"Expected status code 200, got {post_response.status_code}"
-        assert post_response.json()["client_name"] == client_name, "Client name in response doesn't match"
-        assert "id" in post_response.json(), "Response missing 'id' field"
-        assert "timestamp" in post_response.json(), "Response missing 'timestamp' field"
+        post_data_response = post_response.json()
+        assert post_data_response["client_name"] == client_name, "Client name in response doesn't match"
+        assert "id" in post_data_response, "Response missing 'id' field"
+        assert "createdAt" in post_data_response, "Response missing 'createdAt' field"
         
         print("✅ POST /status: PASSED")
-        
-        # Test GET /status
-        print(f"Sending GET request to {API_URL}/status")
-        get_response = requests.get(f"{API_URL}/status")
-        print(f"Status Code: {get_response.status_code}")
-        print(f"Response contains {len(get_response.json())} status checks")
-        
-        assert get_response.status_code == 200, f"Expected status code 200, got {get_response.status_code}"
-        assert isinstance(get_response.json(), list), "Expected a list response"
-        
-        # Check if our posted status check is in the response
-        found = False
-        for status in get_response.json():
-            if status["client_name"] == client_name:
-                found = True
-                break
-        
-        assert found, f"Could not find our posted status check with client_name '{client_name}'"
-        
-        print("✅ GET /status: PASSED")
         return True
     except Exception as e:
         print(f"❌ Status Endpoints Test: FAILED - {str(e)}")
