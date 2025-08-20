@@ -597,7 +597,7 @@ def test_database_management():
 
 def run_all_tests():
     """Run all tests and return overall result"""
-    print("\n=== OHA System Backend API Tests ===")
+    print("\n=== OHA System MongoDB CRUD API Tests ===")
     print(f"Testing backend at: {API_URL}")
     
     # Run all tests
@@ -607,6 +607,17 @@ def run_all_tests():
     mongodb_result = test_mongodb_connection()
     env_result = test_environment_configuration()
     
+    # CRUD Tests
+    services_result = test_services_crud()
+    values_result = test_values_crud()
+    team_result = test_team_crud()
+    journey_result = test_journey_crud()
+    case_studies_result = test_case_studies_crud()
+    blog_result = test_blog_crud()
+    page_content_result = test_page_content()
+    contact_result = test_contact_info()
+    database_result = test_database_management()
+    
     # Print summary
     print("\n=== Test Summary ===")
     print(f"API Health Check: {'✅ PASSED' if health_result else '❌ FAILED'}")
@@ -614,12 +625,42 @@ def run_all_tests():
     print(f"CORS Configuration: {'✅ PASSED' if cors_result else '❌ FAILED'}")
     print(f"MongoDB Connection: {'✅ PASSED' if mongodb_result else '❌ FAILED'}")
     print(f"Environment Configuration: {'✅ PASSED' if env_result else '❌ FAILED'}")
+    print(f"Services CRUD: {'✅ PASSED' if services_result else '❌ FAILED'}")
+    print(f"Values CRUD: {'✅ PASSED' if values_result else '❌ FAILED'}")
+    print(f"Team CRUD: {'✅ PASSED' if team_result else '❌ FAILED'}")
+    print(f"Journey CRUD: {'✅ PASSED' if journey_result else '❌ FAILED'}")
+    print(f"Case Studies CRUD: {'✅ PASSED' if case_studies_result else '❌ FAILED'}")
+    print(f"Blog CRUD: {'✅ PASSED' if blog_result else '❌ FAILED'}")
+    print(f"Page Content: {'✅ PASSED' if page_content_result else '❌ FAILED'}")
+    print(f"Contact Info: {'✅ PASSED' if contact_result else '❌ FAILED'}")
+    print(f"Database Management: {'✅ PASSED' if database_result else '❌ FAILED'}")
     
     # Overall result
-    overall_result = all([health_result, status_result, cors_result, mongodb_result, env_result])
+    all_results = [
+        health_result, status_result, cors_result, mongodb_result, env_result,
+        services_result, values_result, team_result, journey_result, 
+        case_studies_result, blog_result, page_content_result, contact_result, database_result
+    ]
+    overall_result = all(all_results)
+    
     print(f"\nOverall Result: {'✅ PASSED' if overall_result else '❌ FAILED'}")
     
+    # Cleanup any remaining test data
+    cleanup_test_data()
+    
     return overall_result
+
+def cleanup_test_data():
+    """Clean up any test data that wasn't deleted during testing"""
+    print("\n=== Cleaning up test data ===")
+    for collection, ids in created_ids.items():
+        for test_id in ids:
+            try:
+                endpoint = collection.replace('_', '-')  # case_studies -> case-studies
+                requests.delete(f"{API_URL}/{endpoint}/{test_id}")
+                print(f"Cleaned up {collection} item: {test_id}")
+            except:
+                pass  # Ignore cleanup errors
 
 if __name__ == "__main__":
     run_all_tests()
