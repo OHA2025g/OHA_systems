@@ -73,7 +73,7 @@ const ValuesManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.title.trim() || !formData.description.trim()) {
         setError('Title and description are required');
@@ -81,22 +81,14 @@ const ValuesManagement = () => {
       }
 
       if (editingValue) {
-        const result = updateValue(editingValue, formData);
-        if (result) {
-          setSuccess('Value updated successfully');
-        } else {
-          setError('Failed to update value');
-        }
+        await updateValue(editingValue, formData);
+        setSuccess('Value updated successfully');
       } else {
-        const result = addValue(formData);
-        if (result) {
-          setSuccess('Value added successfully');
-        } else {
-          setError('Failed to add value');
-        }
+        await addValue(formData);
+        setSuccess('Value added successfully');
       }
 
-      loadValues();
+      await loadValues();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
