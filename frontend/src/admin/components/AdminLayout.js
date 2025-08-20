@@ -40,6 +40,7 @@ const AdminLayout = ({ children }) => {
     { name: 'Journey', href: '/admin/journey', icon: MapPin },
     { name: 'Case Studies', href: '/admin/case-studies', icon: BookOpen },
     { name: 'Blog', href: '/admin/blog', icon: Edit },
+    { name: 'Database', href: '/admin/database', icon: Database },
     { name: 'User Management', href: '/admin/users', icon: Users },
     { name: 'Contact Details', href: '/admin/contact', icon: Phone },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
