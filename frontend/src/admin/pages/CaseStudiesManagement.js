@@ -115,18 +115,13 @@ const CaseStudiesManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this case study?')) {
       try {
-        const result = deleteCaseStudy(id);
-        if (result) {
-          setSuccess('Case study deleted successfully');
-          loadCaseStudies();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete case study');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteCaseStudy(id);
+        setSuccess('Case study deleted successfully');
+        await loadCaseStudies();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete case study');
