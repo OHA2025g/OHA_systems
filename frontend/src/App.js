@@ -112,6 +112,13 @@ function App() {
               </AdminLayout>
             </ProtectedRoute>
           } />
+          <Route path="/admin/database" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <DatabaseManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
 
           {/* Public Routes with shared layout */}
           <Route path="/*" element={
