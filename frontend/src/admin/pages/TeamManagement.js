@@ -88,18 +88,13 @@ const TeamManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this team member?')) {
       try {
-        const result = deleteTeamMember(id);
-        if (result) {
-          setSuccess('Team member deleted successfully');
-          loadTeamMembers();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete team member');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteTeamMember(id);
+        setSuccess('Team member deleted successfully');
+        await loadTeamMembers();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete team member');
