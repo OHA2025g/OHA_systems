@@ -53,11 +53,17 @@ const BlogManagement = () => {
     loadBlogPosts();
   }, []);
 
-  const loadBlogPosts = () => {
-    const blogData = getBlogPosts();
-    // Sort by date (newest first)
-    const sortedData = blogData.sort((a, b) => new Date(b.date) - new Date(a.date));
-    setBlogPosts(sortedData);
+  const loadBlogPosts = async () => {
+    try {
+      const blogData = await getBlogPosts();
+      // Sort by date (newest first)
+      const sortedData = blogData.sort((a, b) => new Date(b.date) - new Date(a.date));
+      setBlogPosts(sortedData);
+    } catch (error) {
+      console.error('Error loading blog posts:', error);
+      setError('Failed to load blog posts');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
