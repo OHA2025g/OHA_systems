@@ -12,7 +12,7 @@ import {
   Upload,
   Star
 } from 'lucide-react';
-import { getCaseStudies, addCaseStudy, updateCaseStudy, deleteCaseStudy } from '../../utils/contentManager';
+import { getCaseStudies, addCaseStudy, updateCaseStudy, deleteCaseStudy } from '../../utils/apiContentManager';
 
 const CaseStudiesManagement = () => {
   const [caseStudies, setCaseStudies] = useState([]);

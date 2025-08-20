@@ -16,7 +16,7 @@ import {
   Tag,
   Clock
 } from 'lucide-react';
-import { getBlogPosts, addBlogPost, updateBlogPost, deleteBlogPost } from '../../utils/contentManager';
+import { getBlogPosts, addBlogPost, updateBlogPost, deleteBlogPost } from '../../utils/apiContentManager';
 
 const BlogManagement = () => {
   const [blogPosts, setBlogPosts] = useState([]);

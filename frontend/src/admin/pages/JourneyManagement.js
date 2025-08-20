@@ -10,7 +10,7 @@ import {
   CheckCircle,
   Calendar
 } from 'lucide-react';
-import { getJourneyMilestones, addJourneyMilestone, updateJourneyMilestone, deleteJourneyMilestone } from '../../utils/contentManager';
+import { getJourneyMilestones, addJourneyMilestone, updateJourneyMilestone, deleteJourneyMilestone } from '../../utils/apiContentManager';
 
 const JourneyManagement = () => {
   const [milestones, setMilestones] = useState([]);

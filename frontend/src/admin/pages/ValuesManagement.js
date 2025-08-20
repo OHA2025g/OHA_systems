@@ -15,7 +15,7 @@ import {
   Shield,
   Zap
 } from 'lucide-react';
-import { getValues, addValue, updateValue, deleteValue } from '../../utils/contentManager';
+import { getValues, addValue, updateValue, deleteValue } from '../../utils/apiContentManager';
 
 const ValuesManagement = () => {
   const [values, setValues] = useState([]);

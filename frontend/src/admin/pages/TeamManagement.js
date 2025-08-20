@@ -11,7 +11,7 @@ import {
   User,
   Upload
 } from 'lucide-react';
-import { getTeamMembers, addTeamMember, updateTeamMember, deleteTeamMember } from '../../utils/contentManager';
+import { getTeamMembers, addTeamMember, updateTeamMember, deleteTeamMember } from '../../utils/apiContentManager';
 
 const TeamManagement = () => {
   const [teamMembers, setTeamMembers] = useState([]);
