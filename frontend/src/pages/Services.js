@@ -8,10 +8,17 @@ const Services = () => {
   const [services, setServices] = useState([]);
 
   useEffect(() => {
-    const content = getPageContent('services');
-    setPageContent(content);
-    const servicesData = getServices();
-    setServices(servicesData);
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('services');
+        setPageContent(content);
+        const servicesData = await getServices();
+        setServices(servicesData);
+      } catch (error) {
+        console.error('Error loading services page data:', error);
+      }
+    };
+    loadData();
   }, []);
 
   const getIconComponent = (iconName) => {
