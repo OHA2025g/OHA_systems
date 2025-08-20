@@ -8,8 +8,15 @@ const Home = () => {
   const [pageContent, setPageContent] = useState({});
 
   useEffect(() => {
-    const content = getPageContent('home');
-    setPageContent(content);
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('home');
+        setPageContent(content);
+      } catch (error) {
+        console.error('Error loading home page data:', error);
+      }
+    };
+    loadData();
   }, []);
 
   const features = [
