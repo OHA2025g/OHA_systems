@@ -321,7 +321,7 @@ def create_service(service: Service):
 def update_service(service_id: str, service: Service):
     service_dict = service.dict()
     result = db.services.update_one(
-        {"_id": service_id} if len(service_id) == 24 else {"id": service_id},
+        {"id": service_id},
         {"$set": update_metadata(service_dict)}
     )
     if result.matched_count == 0:
