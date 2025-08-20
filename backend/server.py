@@ -1,75 +1,442 @@
-from fastapi import FastAPI, APIRouter
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pymongo import MongoClient
+from pydantic import BaseModel
+from typing import List, Optional, Dict, Any
 import os
-import logging
-from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List
-import uuid
 from datetime import datetime
+import uuid
 
-
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
-
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
-# Create the main app without a prefix
 app = FastAPI()
 
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
-
-
-# Define Models
-class StatusCheck(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
-
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
-
-# Include the router in the main app
-app.include_router(api_router)
-
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
     allow_origins=["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+# MongoDB connection
+MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
+DB_NAME = os.environ.get('DB_NAME', 'oha_system')
 
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
+client = MongoClient(MONGO_URL)
+db = client[DB_NAME]
+
+# Pydantic Models
+class PageContent(BaseModel):
+    page: str
+    content: Dict[str, Any]
+    
+class ContactInfo(BaseModel):
+    email: str
+    phone: str
+    address: str
+    businessHours: str
+    socialMedia: Dict[str, str]
+
+class Service(BaseModel):
+    title: str
+    description: str
+    features: List[str]
+    price: Optional[str] = None
+    popular: Optional[bool] = False
+    icon: Optional[str] = "Brain"
+
+class Value(BaseModel):
+    title: str
+    description: str
+    icon: Optional[str] = "Target"
+
+class TeamMember(BaseModel):
+    name: str
+    role: str
+    bio: Optional[str] = None
+    image: Optional[str] = None
+
+class JourneyMilestone(BaseModel):
+    year: str
+    event: str
+    description: Optional[str] = None
+    achievement: Optional[str] = None
+
+class CaseStudy(BaseModel):
+    title: str
+    industry: str
+    challenge: str
+    solution: Optional[str] = None
+    results: Optional[List[Dict[str, str]]] = []
+    image: Optional[str] = None
+    testimonial: Optional[Dict[str, str]] = None
+
+class BlogPost(BaseModel):
+    title: str
+    excerpt: str
+    content: Optional[str] = None
+    author: str
+    date: str
+    readTime: Optional[str] = None
+    category: Optional[str] = None
+    image: Optional[str] = None
+    featured: Optional[bool] = False
+
+# Helper function to add metadata
+def add_metadata(data: dict) -> dict:
+    data['id'] = str(uuid.uuid4())
+    data['createdAt'] = datetime.now().isoformat()
+    data['updatedAt'] = datetime.now().isoformat()
+    return data
+
+def update_metadata(data: dict) -> dict:
+    data['updatedAt'] = datetime.now().isoformat()
+    return data
+
+# Initialize default data
+def initialize_default_data():
+    # Initialize services
+    if db.services.count_documents({}) == 0:
+        default_services = [
+            {
+                "title": "Agentic AI Solutions",
+                "description": "Implement autonomous AI agents that revolutionize your business processes.",
+                "features": ["Custom AI Agent Development", "Process Automation", "Intelligent Decision Making", "Real-time Analytics", "24/7 AI Support Systems"],
+                "price": "Starting at $15,000",
+                "popular": True,
+                "icon": "Brain"
+            },
+            {
+                "title": "IT Consulting",
+                "description": "Comprehensive technology strategy and infrastructure modernization.",
+                "features": ["Technology Assessment", "Infrastructure Planning", "Security Implementation", "Cloud Migration", "System Integration"],
+                "price": "Starting at $5,000",
+                "popular": False,
+                "icon": "Shield"
+            },
+            {
+                "title": "Business Strategy",
+                "description": "Data-driven strategic planning for accelerated growth and efficiency.",
+                "features": ["Strategic Planning", "Market Analysis", "Performance Optimization", "Growth Strategy", "ROI Maximization"],
+                "price": "Starting at $8,000",
+                "popular": False,
+                "icon": "Target"
+            }
+        ]
+        for service in default_services:
+            db.services.insert_one(add_metadata(service))
+    
+    # Initialize other default data similarly...
+    # (I'll add the rest in subsequent updates)
+
+# Basic routes
+@app.get("/api/")
+def read_root():
+    return {"message": "OHA System API"}
+
+@app.get("/api/status")
+def get_status():
+    return {"status": "API is running", "timestamp": datetime.now().isoformat()}
+
+@app.post("/api/status")
+def post_status(data: dict):
+    status_entry = add_metadata({
+        "client_name": data.get("client_name", "unknown"),
+        "status": "active"
+    })
+    result = db.status_logs.insert_one(status_entry)
+    return {"id": str(result.inserted_id), "status": "recorded"}
+
+# Page Content CRUD
+@app.get("/api/pages/{page_name}")
+def get_page_content(page_name: str):
+    page = db.pages.find_one({"page": page_name})
+    if page:
+        page['_id'] = str(page['_id'])
+        return page
+    return {"page": page_name, "content": {}}
+
+@app.put("/api/pages/{page_name}")
+def update_page_content(page_name: str, content: Dict[str, Any]):
+    existing = db.pages.find_one({"page": page_name})
+    if existing:
+        db.pages.update_one(
+            {"page": page_name},
+            {"$set": update_metadata({"content": content})}
+        )
+    else:
+        db.pages.insert_one(add_metadata({"page": page_name, "content": content}))
+    return {"success": True}
+
+# Services CRUD
+@app.get("/api/services")
+def get_services():
+    services = list(db.services.find())
+    for service in services:
+        service['id'] = str(service.pop('_id'))
+    return services
+
+@app.post("/api/services")
+def create_service(service: Service):
+    service_dict = service.dict()
+    result = db.services.insert_one(add_metadata(service_dict))
+    service_dict['id'] = str(result.inserted_id)
+    return service_dict
+
+@app.put("/api/services/{service_id}")
+def update_service(service_id: str, service: Service):
+    service_dict = service.dict()
+    result = db.services.update_one(
+        {"_id": service_id} if len(service_id) == 24 else {"id": service_id},
+        {"$set": update_metadata(service_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return {"success": True}
+
+@app.delete("/api/services/{service_id}")
+def delete_service(service_id: str):
+    result = db.services.delete_one(
+        {"_id": service_id} if len(service_id) == 24 else {"id": service_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return {"success": True}
+
+# Values CRUD
+@app.get("/api/values")
+def get_values():
+    values = list(db.values.find())
+    for value in values:
+        value['id'] = str(value.pop('_id'))
+    return values
+
+@app.post("/api/values")
+def create_value(value: Value):
+    value_dict = value.dict()
+    result = db.values.insert_one(add_metadata(value_dict))
+    value_dict['id'] = str(result.inserted_id)
+    return value_dict
+
+@app.put("/api/values/{value_id}")
+def update_value(value_id: str, value: Value):
+    value_dict = value.dict()
+    result = db.values.update_one(
+        {"_id": value_id} if len(value_id) == 24 else {"id": value_id},
+        {"$set": update_metadata(value_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Value not found")
+    return {"success": True}
+
+@app.delete("/api/values/{value_id}")
+def delete_value(value_id: str):
+    result = db.values.delete_one(
+        {"_id": value_id} if len(value_id) == 24 else {"id": value_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Value not found")
+    return {"success": True}
+
+# Team CRUD
+@app.get("/api/team")
+def get_team():
+    team = list(db.team.find())
+    for member in team:
+        member['id'] = str(member.pop('_id'))
+    return team
+
+@app.post("/api/team")
+def create_team_member(member: TeamMember):
+    member_dict = member.dict()
+    result = db.team.insert_one(add_metadata(member_dict))
+    member_dict['id'] = str(result.inserted_id)
+    return member_dict
+
+@app.put("/api/team/{member_id}")
+def update_team_member(member_id: str, member: TeamMember):
+    member_dict = member.dict()
+    result = db.team.update_one(
+        {"_id": member_id} if len(member_id) == 24 else {"id": member_id},
+        {"$set": update_metadata(member_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Team member not found")
+    return {"success": True}
+
+@app.delete("/api/team/{member_id}")
+def delete_team_member(member_id: str):
+    result = db.team.delete_one(
+        {"_id": member_id} if len(member_id) == 24 else {"id": member_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Team member not found")
+    return {"success": True}
+
+# Journey CRUD
+@app.get("/api/journey")
+def get_journey():
+    journey = list(db.journey.find().sort("year", -1))
+    for milestone in journey:
+        milestone['id'] = str(milestone.pop('_id'))
+    return journey
+
+@app.post("/api/journey")
+def create_milestone(milestone: JourneyMilestone):
+    milestone_dict = milestone.dict()
+    result = db.journey.insert_one(add_metadata(milestone_dict))
+    milestone_dict['id'] = str(result.inserted_id)
+    return milestone_dict
+
+@app.put("/api/journey/{milestone_id}")
+def update_milestone(milestone_id: str, milestone: JourneyMilestone):
+    milestone_dict = milestone.dict()
+    result = db.journey.update_one(
+        {"_id": milestone_id} if len(milestone_id) == 24 else {"id": milestone_id},
+        {"$set": update_metadata(milestone_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Milestone not found")
+    return {"success": True}
+
+@app.delete("/api/journey/{milestone_id}")
+def delete_milestone(milestone_id: str):
+    result = db.journey.delete_one(
+        {"_id": milestone_id} if len(milestone_id) == 24 else {"id": milestone_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Milestone not found")
+    return {"success": True}
+
+# Case Studies CRUD
+@app.get("/api/case-studies")
+def get_case_studies():
+    case_studies = list(db.case_studies.find())
+    for study in case_studies:
+        study['id'] = str(study.pop('_id'))
+    return case_studies
+
+@app.post("/api/case-studies")
+def create_case_study(study: CaseStudy):
+    study_dict = study.dict()
+    result = db.case_studies.insert_one(add_metadata(study_dict))
+    study_dict['id'] = str(result.inserted_id)
+    return study_dict
+
+@app.put("/api/case-studies/{study_id}")
+def update_case_study(study_id: str, study: CaseStudy):
+    study_dict = study.dict()
+    result = db.case_studies.update_one(
+        {"_id": study_id} if len(study_id) == 24 else {"id": study_id},
+        {"$set": update_metadata(study_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Case study not found")
+    return {"success": True}
+
+@app.delete("/api/case-studies/{study_id}")
+def delete_case_study(study_id: str):
+    result = db.case_studies.delete_one(
+        {"_id": study_id} if len(study_id) == 24 else {"id": study_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Case study not found")
+    return {"success": True}
+
+# Blog CRUD
+@app.get("/api/blog")
+def get_blog_posts():
+    posts = list(db.blog.find().sort("date", -1))
+    for post in posts:
+        post['id'] = str(post.pop('_id'))
+    return posts
+
+@app.post("/api/blog")
+def create_blog_post(post: BlogPost):
+    post_dict = post.dict()
+    result = db.blog.insert_one(add_metadata(post_dict))
+    post_dict['id'] = str(result.inserted_id)
+    return post_dict
+
+@app.put("/api/blog/{post_id}")
+def update_blog_post(post_id: str, post: BlogPost):
+    post_dict = post.dict()
+    result = db.blog.update_one(
+        {"_id": post_id} if len(post_id) == 24 else {"id": post_id},
+        {"$set": update_metadata(post_dict)}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Blog post not found")
+    return {"success": True}
+
+@app.delete("/api/blog/{post_id}")
+def delete_blog_post(post_id: str):
+    result = db.blog.delete_one(
+        {"_id": post_id} if len(post_id) == 24 else {"id": post_id}
+    )
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Blog post not found")
+    return {"success": True}
+
+# Contact Info CRUD
+@app.get("/api/contact")
+def get_contact_info():
+    contact = db.contact.find_one()
+    if contact:
+        contact['id'] = str(contact.pop('_id'))
+        return contact
+    return {}
+
+@app.put("/api/contact")
+def update_contact_info(contact: ContactInfo):
+    contact_dict = contact.dict()
+    existing = db.contact.find_one()
+    if existing:
+        db.contact.update_one(
+            {"_id": existing["_id"]},
+            {"$set": update_metadata(contact_dict)}
+        )
+    else:
+        db.contact.insert_one(add_metadata(contact_dict))
+    return {"success": True}
+
+# Database overview endpoint
+@app.get("/api/database/overview")
+def get_database_overview():
+    collections = db.list_collection_names()
+    overview = {}
+    
+    for collection_name in collections:
+        collection = db[collection_name]
+        count = collection.count_documents({})
+        sample = list(collection.find().limit(3))
+        
+        for doc in sample:
+            doc['_id'] = str(doc['_id'])
+            
+        overview[collection_name] = {
+            "count": count,
+            "sample": sample
+        }
+    
+    return overview
+
+@app.get("/api/database/{collection}")
+def get_collection_data(collection: str, limit: int = 100):
+    if collection not in db.list_collection_names():
+        raise HTTPException(status_code=404, detail="Collection not found")
+    
+    data = list(db[collection].find().limit(limit))
+    for doc in data:
+        doc['_id'] = str(doc['_id'])
+    
+    return {"collection": collection, "data": data, "count": len(data)}
+
+# Initialize data on startup
+@app.on_event("startup")
+async def startup_event():
+    initialize_default_data()
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
