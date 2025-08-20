@@ -83,7 +83,7 @@ const ServicesManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.title.trim() || !formData.description.trim()) {
         setError('Title and description are required');
@@ -96,22 +96,14 @@ const ServicesManagement = () => {
       };
 
       if (editingService) {
-        const result = updateService(editingService, serviceData);
-        if (result) {
-          setSuccess('Service updated successfully');
-        } else {
-          setError('Failed to update service');
-        }
+        await updateService(editingService, serviceData);
+        setSuccess('Service updated successfully');
       } else {
-        const result = addService(serviceData);
-        if (result) {
-          setSuccess('Service added successfully');
-        } else {
-          setError('Failed to add service');
-        }
+        await addService(serviceData);
+        setSuccess('Service added successfully');
       }
 
-      loadServices();
+      await loadServices();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
