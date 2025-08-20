@@ -15,7 +15,8 @@ import {
   UserCheck,
   MapPin,
   BookOpen,
-  Edit
+  Edit,
+  Database
 } from 'lucide-react';
 import { logout, getCurrentUser } from '../utils/auth';
 
