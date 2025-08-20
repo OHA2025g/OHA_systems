@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Users, TrendingUp, Brain, Shield, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent } from '../utils/apiContentManager';
 
 const Home = () => {
   const [pageContent, setPageContent] = useState({});

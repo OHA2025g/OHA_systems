@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, User, ArrowRight, Clock, Tag } from 'lucide-react';
-import { getPageContent, getBlogPosts } from '../utils/contentManager';
+import { getPageContent, getBlogPosts } from '../utils/apiContentManager';
 
 const Blog = () => {
   const [pageContent, setPageContent] = useState({});

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react';
-import { getContactInfo } from '../utils/contentManager';
+import { getContactInfo } from '../utils/apiContentManager';
 
 const Footer = () => {
   const [contactData, setContactData] = useState({});

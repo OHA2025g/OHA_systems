@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
-import { getPageContent } from '../utils/contentManager';
+import { getPageContent } from '../utils/apiContentManager';
 
 const Contact = () => {
   const [pageContent, setPageContent] = useState({});
