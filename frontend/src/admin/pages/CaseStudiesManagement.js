@@ -85,7 +85,7 @@ const CaseStudiesManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.title.trim() || !formData.industry.trim() || !formData.challenge.trim()) {
         setError('Title, industry, and challenge are required');
@@ -98,22 +98,14 @@ const CaseStudiesManagement = () => {
       };
 
       if (editingCaseStudy) {
-        const result = updateCaseStudy(editingCaseStudy, caseStudyData);
-        if (result) {
-          setSuccess('Case study updated successfully');
-        } else {
-          setError('Failed to update case study');
-        }
+        await updateCaseStudy(editingCaseStudy, caseStudyData);
+        setSuccess('Case study updated successfully');
       } else {
-        const result = addCaseStudy(caseStudyData);
-        if (result) {
-          setSuccess('Case study added successfully');
-        } else {
-          setError('Failed to add case study');
-        }
+        await addCaseStudy(caseStudyData);
+        setSuccess('Case study added successfully');
       }
 
-      loadCaseStudies();
+      await loadCaseStudies();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
