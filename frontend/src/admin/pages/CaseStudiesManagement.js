@@ -38,9 +38,15 @@ const CaseStudiesManagement = () => {
     loadCaseStudies();
   }, []);
 
-  const loadCaseStudies = () => {
-    const caseStudiesData = getCaseStudies();
-    setCaseStudies(caseStudiesData);
+  const loadCaseStudies = async () => {
+    try {
+      const caseStudiesData = await getCaseStudies();
+      setCaseStudies(caseStudiesData);
+    } catch (error) {
+      console.error('Error loading case studies:', error);
+      setError('Failed to load case studies');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
