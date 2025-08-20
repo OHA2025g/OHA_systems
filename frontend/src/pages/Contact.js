@@ -29,19 +29,24 @@ const Contact = () => {
             details: dynamicContactInfo.phone || '+1 (555) 123-4567',
             subtitle: dynamicContactInfo.businessHours || 'Mon-Fri, 9AM-6PM PST'
           },
-      {
-        icon: MapPin,
-        title: 'Visit Us',
-        details: dynamicContactInfo.address || 'San Francisco, CA',
-        subtitle: 'Schedule an appointment'
-      },
-      {
-        icon: Clock,
-        title: 'Business Hours',
-        details: dynamicContactInfo.businessHours || 'Mon-Fri: 9AM-6PM PST',
-        subtitle: 'Weekend consultations available'
+          {
+            icon: MapPin,
+            title: 'Visit Us',
+            details: dynamicContactInfo.address || 'San Francisco, CA',
+            subtitle: 'Schedule an appointment'
+          },
+          {
+            icon: Clock,
+            title: 'Business Hours',
+            details: dynamicContactInfo.businessHours || 'Mon-Fri: 9AM-6PM PST',
+            subtitle: 'Weekend consultations available'
+          }
+        ]);
+      } catch (error) {
+        console.error('Error loading contact page data:', error);
       }
-    ]);
+    };
+    loadData();
   }, []);
   
   const [formData, setFormData] = useState({
