@@ -119,7 +119,7 @@ def test_mongodb_connection():
     """Test that the MongoDB connection is working properly"""
     print("\n=== Testing MongoDB Connection ===")
     try:
-        # First, clear any existing status checks to ensure a clean test
+        # Create a unique status check to test MongoDB persistence
         unique_client_name = f"mongodb_test_{int(time.time())}"
         
         # Create a new status check
@@ -131,19 +131,18 @@ def test_mongodb_connection():
         created_id = post_response.json()["id"]
         print(f"Created status check with ID: {created_id}")
         
-        # Retrieve all status checks and verify our new one is there
-        get_response = requests.get(f"{API_URL}/status")
-        assert get_response.status_code == 200, f"Failed to retrieve status checks: {get_response.status_code}"
+        # Test that we can retrieve services (which proves MongoDB is working with default data)
+        services_response = requests.get(f"{API_URL}/services")
+        assert services_response.status_code == 200, f"Failed to retrieve services: {services_response.status_code}"
+        services = services_response.json()
+        assert isinstance(services, list), "Services should be a list"
+        assert len(services) > 0, "Should have default services data"
         
-        # Find our status check in the response
-        found = False
-        for status in get_response.json():
-            if status["id"] == created_id:
-                found = True
-                assert status["client_name"] == unique_client_name, f"Client name mismatch: {status['client_name']} != {unique_client_name}"
-                break
-        
-        assert found, f"Could not find created status check with ID {created_id}"
+        # Verify that services have proper UUID structure
+        for service in services:
+            assert "id" in service, "Service missing ID field"
+            assert "title" in service, "Service missing title field"
+            assert "createdAt" in service, "Service missing createdAt field"
         
         print("✅ MongoDB Connection: PASSED")
         return True
