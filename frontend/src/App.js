@@ -24,6 +24,7 @@ import TeamManagement from './admin/pages/TeamManagement';
 import JourneyManagement from './admin/pages/JourneyManagement';
 import CaseStudiesManagement from './admin/pages/CaseStudiesManagement';
 import BlogManagement from './admin/pages/BlogManagement';
+import DatabaseManagement from './admin/pages/DatabaseManagement';
 
 import './App.css';
 
