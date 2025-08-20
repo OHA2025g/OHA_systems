@@ -312,8 +312,9 @@ def get_services():
 @app.post("/api/services")
 def create_service(service: Service):
     service_dict = service.dict()
-    result = db.services.insert_one(add_metadata(service_dict))
-    service_dict['id'] = str(result.inserted_id)
+    service_dict = add_metadata(service_dict)
+    db.services.insert_one(service_dict)
+    service_dict.pop('_id', None)  # Remove MongoDB _id
     return service_dict
 
 @app.put("/api/services/{service_id}")
