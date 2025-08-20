@@ -10,14 +10,21 @@ const About = () => {
   const [milestones, setMilestones] = useState([]);
 
   useEffect(() => {
-    const content = getPageContent('about');
-    setPageContent(content);
-    const valuesData = getValues();
-    setValues(valuesData);
-    const teamData = getTeamMembers();
-    setTeam(teamData);
-    const journeyData = getJourneyMilestones();
-    setMilestones(journeyData);
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('about');
+        setPageContent(content);
+        const valuesData = await getValues();
+        setValues(valuesData);
+        const teamData = await getTeamMembers();
+        setTeam(teamData);
+        const journeyData = await getJourneyMilestones();
+        setMilestones(journeyData);
+      } catch (error) {
+        console.error('Error loading about page data:', error);
+      }
+    };
+    loadData();
   }, []);
 
   const getIconComponent = (iconName) => {
