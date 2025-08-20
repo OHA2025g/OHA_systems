@@ -64,7 +64,7 @@ const JourneyManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.year.trim() || !formData.event.trim()) {
         setError('Year and event title are required');
@@ -84,22 +84,14 @@ const JourneyManagement = () => {
       };
 
       if (editingMilestone) {
-        const result = updateJourneyMilestone(editingMilestone, milestoneData);
-        if (result) {
-          setSuccess('Journey milestone updated successfully');
-        } else {
-          setError('Failed to update milestone');
-        }
+        await updateJourneyMilestone(editingMilestone, milestoneData);
+        setSuccess('Journey milestone updated successfully');
       } else {
-        const result = addJourneyMilestone(milestoneData);
-        if (result) {
-          setSuccess('Journey milestone added successfully');
-        } else {
-          setError('Failed to add milestone');
-        }
+        await addJourneyMilestone(milestoneData);
+        setSuccess('Journey milestone added successfully');
       }
 
-      loadMilestones();
+      await loadMilestones();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
