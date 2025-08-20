@@ -98,18 +98,13 @@ const ValuesManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this value?')) {
       try {
-        const result = deleteValue(id);
-        if (result) {
-          setSuccess('Value deleted successfully');
-          loadValues();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete value');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteValue(id);
+        setSuccess('Value deleted successfully');
+        await loadValues();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete value');
