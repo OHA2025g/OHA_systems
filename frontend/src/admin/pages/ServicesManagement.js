@@ -16,7 +16,7 @@ import {
   Users,
   TrendingUp
 } from 'lucide-react';
-import { getServices, addService, updateService, deleteService } from '../../utils/contentManager';
+import { getServices, addService, updateService, deleteService } from '../../utils/apiContentManager';
 
 const ServicesManagement = () => {
   const [services, setServices] = useState([]);
