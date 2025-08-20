@@ -21,6 +21,16 @@ if not BACKEND_URL:
 API_URL = f"{BACKEND_URL}/api"
 print(f"Using API URL: {API_URL}")
 
+# Global variables to store created IDs for cleanup
+created_ids = {
+    'services': [],
+    'values': [],
+    'team': [],
+    'journey': [],
+    'case_studies': [],
+    'blog': []
+}
+
 def test_api_health():
     """Test the root endpoint to ensure basic connectivity"""
     print("\n=== Testing API Health ===")
@@ -30,7 +40,7 @@ def test_api_health():
         print(f"Response: {response.json()}")
         
         assert response.status_code == 200, f"Expected status code 200, got {response.status_code}"
-        assert response.json() == {"message": "Hello World"}, "Unexpected response content"
+        assert response.json() == {"message": "OHA System API"}, "Unexpected response content"
         
         print("✅ API Health Check: PASSED")
         return True
