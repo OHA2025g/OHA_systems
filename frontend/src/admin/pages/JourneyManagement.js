@@ -101,18 +101,13 @@ const JourneyManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this milestone?')) {
       try {
-        const result = deleteJourneyMilestone(id);
-        if (result) {
-          setSuccess('Journey milestone deleted successfully');
-          loadMilestones();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete milestone');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteJourneyMilestone(id);
+        setSuccess('Journey milestone deleted successfully');
+        await loadMilestones();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete milestone');
