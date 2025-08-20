@@ -42,9 +42,15 @@ const ValuesManagement = () => {
     loadValues();
   }, []);
 
-  const loadValues = () => {
-    const valuesData = getValues();
-    setValues(valuesData);
+  const loadValues = async () => {
+    try {
+      const valuesData = await getValues();
+      setValues(valuesData);
+    } catch (error) {
+      console.error('Error loading values:', error);
+      setError('Failed to load values');
+      setTimeout(() => setError(''), 3000);
+    }
   };
 
   const handleAdd = () => {
