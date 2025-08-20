@@ -8,26 +8,27 @@ const Contact = () => {
   const [contactInfo, setContactInfo] = useState([]);
 
   useEffect(() => {
-    const content = getPageContent('contact');
-    setPageContent(content);
-    
-    // Get dynamic contact info
-    const { getContactInfo } = require('../utils/contentManager');
-    const dynamicContactInfo = getContactInfo();
-    
-    setContactInfo([
-      {
-        icon: Mail,
-        title: 'Email Us',
-        details: dynamicContactInfo.email || 'contact@ohasystem.com',
-        subtitle: 'We respond within 24 hours'
-      },
-      {
-        icon: Phone,
-        title: 'Call Us',
-        details: dynamicContactInfo.phone || '+1 (555) 123-4567',
-        subtitle: dynamicContactInfo.businessHours || 'Mon-Fri, 9AM-6PM PST'
-      },
+    const loadData = async () => {
+      try {
+        const content = await getPageContent('contact');
+        setPageContent(content);
+        
+        // Get dynamic contact info
+        const dynamicContactInfo = await getContactInfo();
+        
+        setContactInfo([
+          {
+            icon: Mail,
+            title: 'Email Us',
+            details: dynamicContactInfo.email || 'contact@ohasystem.com',
+            subtitle: 'We respond within 24 hours'
+          },
+          {
+            icon: Phone,
+            title: 'Call Us',
+            details: dynamicContactInfo.phone || '+1 (555) 123-4567',
+            subtitle: dynamicContactInfo.businessHours || 'Mon-Fri, 9AM-6PM PST'
+          },
       {
         icon: MapPin,
         title: 'Visit Us',
