@@ -279,7 +279,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "MongoDB CRUD API Endpoints"
     - "Admin Panel Page Management System"
     - "Admin Authentication System"
   stuck_tasks:
