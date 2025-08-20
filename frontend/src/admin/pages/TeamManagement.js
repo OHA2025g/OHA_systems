@@ -63,7 +63,7 @@ const TeamManagement = () => {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
       if (!formData.name.trim() || !formData.role.trim()) {
         setError('Name and role are required');
@@ -71,22 +71,14 @@ const TeamManagement = () => {
       }
 
       if (editingMember) {
-        const result = updateTeamMember(editingMember, formData);
-        if (result) {
-          setSuccess('Team member updated successfully');
-        } else {
-          setError('Failed to update team member');
-        }
+        await updateTeamMember(editingMember, formData);
+        setSuccess('Team member updated successfully');
       } else {
-        const result = addTeamMember(formData);
-        if (result) {
-          setSuccess('Team member added successfully');
-        } else {
-          setError('Failed to add team member');
-        }
+        await addTeamMember(formData);
+        setSuccess('Team member added successfully');
       }
 
-      loadTeamMembers();
+      await loadTeamMembers();
       handleCancel();
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
