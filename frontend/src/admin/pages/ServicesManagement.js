@@ -113,18 +113,13 @@ const ServicesManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this service?')) {
       try {
-        const result = deleteService(id);
-        if (result) {
-          setSuccess('Service deleted successfully');
-          loadServices();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete service');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteService(id);
+        setSuccess('Service deleted successfully');
+        await loadServices();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete service');
