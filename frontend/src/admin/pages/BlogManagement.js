@@ -123,18 +123,13 @@ const BlogManagement = () => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this blog post?')) {
       try {
-        const result = deleteBlogPost(id);
-        if (result) {
-          setSuccess('Blog post deleted successfully');
-          loadBlogPosts();
-          setTimeout(() => setSuccess(''), 3000);
-        } else {
-          setError('Failed to delete blog post');
-          setTimeout(() => setError(''), 3000);
-        }
+        await deleteBlogPost(id);
+        setSuccess('Blog post deleted successfully');
+        await loadBlogPosts();
+        setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         console.error('Delete error:', err);
         setError('Failed to delete blog post');
