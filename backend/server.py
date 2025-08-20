@@ -126,8 +126,141 @@ def initialize_default_data():
         for service in default_services:
             db.services.insert_one(add_metadata(service))
     
-    # Initialize other default data similarly...
-    # (I'll add the rest in subsequent updates)
+    # Initialize values
+    if db.values.count_documents({}) == 0:
+        default_values = [
+            {
+                "title": "Innovation",
+                "description": "We stay at the forefront of technology to deliver cutting-edge solutions.",
+                "icon": "Lightbulb"
+            },
+            {
+                "title": "Excellence",
+                "description": "We deliver superior quality in every project, exceeding expectations.",
+                "icon": "Award"
+            },
+            {
+                "title": "Integrity", 
+                "description": "We operate with transparency, honesty, and ethical business practices.",
+                "icon": "Shield"
+            }
+        ]
+        for value in default_values:
+            db.values.insert_one(add_metadata(value))
+    
+    # Initialize team
+    if db.team.count_documents({}) == 0:
+        default_team = [
+            {
+                "name": "Sarah Chen",
+                "role": "CEO & AI Strategy Lead",
+                "bio": "20+ years in enterprise technology and AI implementation.",
+                "image": None
+            },
+            {
+                "name": "Michael Rodriguez",
+                "role": "CTO & Solutions Architect", 
+                "bio": "Expert in system architecture and AI integration.",
+                "image": None
+            },
+            {
+                "name": "Dr. Emily Watson",
+                "role": "Head of AI Research",
+                "bio": "PhD in Machine Learning with 15+ years in AI development.",
+                "image": None
+            }
+        ]
+        for member in default_team:
+            db.team.insert_one(add_metadata(member))
+    
+    # Initialize journey
+    if db.journey.count_documents({}) == 0:
+        default_journey = [
+            {
+                "year": "2024",
+                "event": "Global Expansion",
+                "description": "Expanded operations to serve clients across three continents.",
+                "achievement": "Served 500+ global clients"
+            },
+            {
+                "year": "2023", 
+                "event": "AI Innovation Award",
+                "description": "Recognized for breakthrough AI solutions in business automation.",
+                "achievement": "Industry recognition"
+            },
+            {
+                "year": "2022",
+                "event": "Company Founded",
+                "description": "Started with a vision to democratize AI for businesses.",
+                "achievement": "First AI solution deployed"
+            }
+        ]
+        for milestone in default_journey:
+            db.journey.insert_one(add_metadata(milestone))
+    
+    # Initialize case studies  
+    if db.case_studies.count_documents({}) == 0:
+        default_case_studies = [
+            {
+                "title": "Manufacturing Efficiency Revolution",
+                "industry": "Manufacturing",
+                "challenge": "Reduce production downtime and optimize workflow efficiency.",
+                "solution": "Implemented AI-powered predictive maintenance and workflow optimization.",
+                "results": [
+                    {"metric": "Downtime Reduction", "value": "75%"},
+                    {"metric": "Efficiency Increase", "value": "40%"},
+                    {"metric": "Cost Savings", "value": "$2.5M annually"}
+                ],
+                "image": None,
+                "testimonial": {
+                    "text": "OHA transformed our operations beyond expectations.",
+                    "author": "John Smith, Operations Director"
+                }
+            }
+        ]
+        for study in default_case_studies:
+            db.case_studies.insert_one(add_metadata(study))
+    
+    # Initialize blog posts
+    if db.blog.count_documents({}) == 0:
+        default_blog = [
+            {
+                "title": "The Future of AI in Business Automation",
+                "excerpt": "Discover how AI is reshaping business processes and driving unprecedented efficiency gains.",
+                "content": "Full blog content here...",
+                "author": "Sarah Chen",
+                "date": "2024-01-15",
+                "readTime": "5 min read",
+                "category": "AI Trends",
+                "featured": True
+            },
+            {
+                "title": "Implementing AI: A Step-by-Step Guide",
+                "excerpt": "Your roadmap to successful AI implementation in your organization.",
+                "content": "Full blog content here...",
+                "author": "Michael Rodriguez", 
+                "date": "2024-01-10",
+                "readTime": "8 min read",
+                "category": "Implementation",
+                "featured": False
+            }
+        ]
+        for post in default_blog:
+            db.blog.insert_one(add_metadata(post))
+    
+    # Initialize contact info
+    if db.contact.count_documents({}) == 0:
+        default_contact = {
+            "email": "info@ohasystem.com",
+            "phone": "+1 (555) 123-4567",
+            "address": "123 Innovation Drive, Tech City, TC 12345",
+            "businessHours": "Monday - Friday: 9:00 AM - 6:00 PM EST",
+            "socialMedia": {
+                "linkedin": "https://linkedin.com/company/ohasystem",
+                "twitter": "https://twitter.com/ohasystem"
+            }
+        }
+        db.contact.insert_one(add_metadata(default_contact))
 
 # Basic routes
 @app.get("/api/")
